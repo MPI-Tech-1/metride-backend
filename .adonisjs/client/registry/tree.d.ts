@@ -178,6 +178,7 @@ export interface ApiDefinition {
       getProfile: typeof routes['customer.profile.get_profile']
       updatePushToken: typeof routes['customer.profile.update_push_token']
       updateProfile: typeof routes['customer.profile.update_profile']
+      deleteAccount: typeof routes['customer.profile.delete_account']
     }
     notifications: {
       fetchNotifications: typeof routes['customer.notifications.fetch_notifications']
@@ -218,6 +219,7 @@ export interface ApiDefinition {
       getDocuments: typeof routes['driver.profile.get_documents']
       updateDocuments: typeof routes['driver.profile.update_documents']
       getProfile: typeof routes['driver.profile.get_profile']
+      deleteDriverAccount: typeof routes['driver.profile.delete_driver_account']
     }
     notifications: {
       fetchNotifications: typeof routes['driver.notifications.fetch_notifications']

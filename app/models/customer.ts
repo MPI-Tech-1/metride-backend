@@ -6,6 +6,8 @@ import AbstractModel from '#models/abstract_model'
 import { DateTime } from 'luxon'
 
 export default class Customer extends AbstractModel {
+  static keepsDeletedInRelations = true
+
   @column()
   declare firstName: string
 

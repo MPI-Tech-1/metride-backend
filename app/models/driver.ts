@@ -14,6 +14,8 @@ import DriverLocation from '#models/driver_location'
 import DriverSetting from '#models/driver_setting'
 
 export default class Driver extends AbstractModel {
+  static keepsDeletedInRelations = true
+
   @column()
   declare firstName: string
 
