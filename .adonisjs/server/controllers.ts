@@ -208,11 +208,11 @@ export const controllers = {
         },
       },
       profile: {
-        DeleteCustomerAccount: () => import('#controllers/v1/customer/profile/delete_customer_account_controller'),
         FetchCustomerRideStatistics: () => import('#controllers/v1/customer/profile/fetch_customer_ride_statistics_controller'),
         GetCustomerProfile: () => import('#controllers/v1/customer/profile/get_customer_profile_controller'),
         UpdateCustomerProfile: () => import('#controllers/v1/customer/profile/update_customer_profile_controller'),
         UpdatePushToken: () => import('#controllers/v1/customer/profile/update_push_token_controller'),
+        DeleteCustomerAccount: () => import('#controllers/v1/customer/profile/delete_customer_account_controller'),
       },
       promotion: {
         ValidatePromotion: () => import('#controllers/v1/customer/promotion/validate_promotion_controller'),
@@ -261,7 +261,6 @@ export const controllers = {
           GetBankAccount: () => import('#controllers/v1/driver/profile/bank_account/get_bank_account_controller'),
           UpdateBankAccount: () => import('#controllers/v1/driver/profile/bank_account/update_bank_account_controller'),
         },
-        DeleteDriverAccount: () => import('#controllers/v1/driver/profile/delete_driver_account_controller'),
         documents: {
           GetDocuments: () => import('#controllers/v1/driver/profile/documents/get_documents_controller'),
           UpdateDocuments: () => import('#controllers/v1/driver/profile/documents/update_documents_controller'),
@@ -275,6 +274,7 @@ export const controllers = {
           GetVehicleInformation: () => import('#controllers/v1/driver/profile/vehicle_information/get_vehicle_information_controller'),
           UpdateVehicleInformation: () => import('#controllers/v1/driver/profile/vehicle_information/update_vehicle_information_controller'),
         },
+        DeleteDriverAccount: () => import('#controllers/v1/driver/profile/delete_driver_account_controller'),
       },
       wallet: {
         FetchWalletTransactions: () => import('#controllers/v1/driver/wallet/fetch_wallet_transactions_controller'),
