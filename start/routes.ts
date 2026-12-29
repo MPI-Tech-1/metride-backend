@@ -13,7 +13,7 @@ import router from '@adonisjs/core/services/router'
 await import('#start/routes/index')
 
 router.get('/', () => {
-  return { message: 'Welcome to the MET Ride API' }
+  return { message: 'Welcome to the Drivis API' }
 })
 
 router.get('/health-check', async ({ response }) => {

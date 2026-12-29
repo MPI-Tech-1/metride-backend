@@ -66,6 +66,8 @@ export default class SendBookingDriverAcceptedNotificationJob extends Job<SendBo
           data: {
             identifier: customerNotification.identifier,
             content: customerNotification.content,
+            type: 'bookings:driver_accepted',
+            bookingIdentifier: booking.identifier,
           },
         })
       }

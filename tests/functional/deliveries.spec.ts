@@ -653,4 +653,65 @@ test.group('Deliveries', (group) => {
     response.assertStatus(409)
     assert.equal(response.body().message, 'This cannot be done while the delivery is searching.')
   })
+
+  test('the customer is told when staff assign a rider', async ({ client, assert }) => {
+    const [customer, driver, admin] = [
+      await createCustomer(),
+      await createDriver(),
+      await createAdmin(),
+    ]
+    const delivery = await requestDelivery(client, customer)
+    const response = await api(client).admin(
+      admin,
+      'patch',
+      `${ADMIN}/${delivery.identifier}/assign-driver`,
+      { driverIdentifier: driver.identifier }
+    )
+    response.assertStatus(200)
+    const told = await CustomerNotification.query()
+      .where('customer_id', customer.id)
+      .where('notification_type', 'deliveries:assigned')
+    assert.lengthOf(told, 1)
+  })
+
+  test('the app can ask for a payment check, for its own delivery only', async ({
+    client,
+    assert,
+    cleanup,
+  }) => {
+    const verify = PaystackPaymentProvider.prototype.verifyTransaction
+    cleanup(() => {
+      PaystackPaymentProvider.prototype.verifyTransaction = verify
+    })
+    let status = 'pending'
+    PaystackPaymentProvider.prototype.verifyTransaction = async () =>
+      ({
+        transactionStatus: status,
+        transactionVerificationInformation: { amount: TOTAL },
+      }) as Awaited<ReturnType<typeof verify>>
+
+    const as = api(client)
+    const [customer, stranger] = [await createCustomer(), await createCustomer()]
+    const delivery = await requestDelivery(client, customer, { paymentMethod: 'card' })
+    const row = await Delivery.findByOrFail({ identifier: delivery.identifier })
+    await DeliveryPayment.query()
+      .where('delivery_id', row.id)
+      .update({ payment_provider_reference: 'ref-check' })
+    const url = `${CUSTOMER}/${delivery.identifier}/checkout/check`
+
+    const unpaid = await as.customer(customer, 'post', url)
+    unpaid.assertStatus(200)
+    await row.refresh()
+    assert.equal(row.status, 'awaiting-payment')
+
+    status = 'success'
+    const denied = await as.customer(stranger, 'post', url)
+    denied.assertStatus(404)
+    await row.refresh()
+    assert.equal(row.status, 'awaiting-payment')
+
+    await as.customer(customer, 'post', url)
+    await row.refresh()
+    assert.equal(row.status, 'searching')
+  })
 })

@@ -110,6 +110,7 @@ export type ScannedRoutes = {
     'customer.password-management.request_reset_password_otp_token': { paramsTuple?: []; params?: {} }
     'customer.password-management.reset_password': { paramsTuple?: []; params?: {} }
     'customer.bookings.checkout_booking_with_card': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
+    'customer.bookings.check_booking_payment': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
     'customer.bookings.apply_booking_promotion': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
     'customer.bookings.remove_booking_promotion': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
     'customer.bookings.submit_booking_review': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
@@ -121,6 +122,7 @@ export type ScannedRoutes = {
     'customer.promotions.validate_promotion': { paramsTuple?: []; params?: {} }
     'customer.profile.fetch_ride_statistics': { paramsTuple?: []; params?: {} }
     'customer.profile.get_profile': { paramsTuple?: []; params?: {} }
+    'customer.profile.update_push_token': { paramsTuple?: []; params?: {} }
     'customer.profile.update_profile': { paramsTuple?: []; params?: {} }
     'customer.notifications.fetch_notifications': { paramsTuple?: []; params?: {} }
     'customer.notifications.mark_notification_as_read': { paramsTuple: [ParamValue]; params: {'notificationIdentifier': ParamValue} }
@@ -129,6 +131,7 @@ export type ScannedRoutes = {
     'customer.deliveries.deliveries.index': { paramsTuple?: []; params?: {} }
     'customer.deliveries.deliveries.show': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'customer.deliveries.deliveries.checkout': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'customer.deliveries.deliveries.check_payment': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'customer.deliveries.deliveries.cancel': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'driver.authentication.driver_onboarding': { paramsTuple?: []; params?: {} }
     'driver.authentication.authenticate_driver': { paramsTuple?: []; params?: {} }
@@ -219,6 +222,7 @@ export type ScannedRoutes = {
     'customer.password-management.request_reset_password_otp_token': { paramsTuple?: []; params?: {} }
     'customer.password-management.reset_password': { paramsTuple?: []; params?: {} }
     'customer.bookings.checkout_booking_with_card': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
+    'customer.bookings.check_booking_payment': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
     'customer.bookings.apply_booking_promotion': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
     'customer.bookings.submit_booking_review': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
     'customer.bookings.fetch_nearest_drivers': { paramsTuple?: []; params?: {} }
@@ -228,6 +232,7 @@ export type ScannedRoutes = {
     'customer.deliveries.deliveries.quote': { paramsTuple?: []; params?: {} }
     'customer.deliveries.deliveries.store': { paramsTuple?: []; params?: {} }
     'customer.deliveries.deliveries.checkout': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'customer.deliveries.deliveries.check_payment': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'customer.deliveries.deliveries.cancel': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'driver.authentication.driver_onboarding': { paramsTuple?: []; params?: {} }
     'driver.authentication.authenticate_driver': { paramsTuple?: []; params?: {} }
@@ -459,6 +464,7 @@ export type ScannedRoutes = {
   PUT: {
     'admin.settings.update_driver_online_reward_setting': { paramsTuple?: []; params?: {} }
     'admin.delivery_rates.delivery_rates.update': { paramsTuple: [ParamValue]; params: {'vehicleType': ParamValue} }
+    'customer.profile.update_push_token': { paramsTuple?: []; params?: {} }
   }
 }
 declare module '@adonisjs/core/types/http' {

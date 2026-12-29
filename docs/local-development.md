@@ -29,7 +29,10 @@ application APIs.
 without deleting existing records. If the provider is unavailable, it fails without emptying the
 table.
 
-Card checkout for deliveries is simulated on SQLite. After starting a checkout, confirm it with:
+With a Paystack test key (`sk_test_...`) in `.env`, card payments open the real Paystack test page.
+The app asks the server to check the payment afterwards, because Paystack's webhook cannot reach your
+computer. Unless `QUEUE_DRIVER=sync`, the queue worker must be running. Without a test key, checkout is
+simulated on SQLite. After starting a simulated delivery checkout, confirm it with:
 
 ```bash
 node ace delivery:confirm-payment <delivery-identifier>

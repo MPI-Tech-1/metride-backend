@@ -1,6 +1,5 @@
 import { type HttpContext } from '@adonisjs/core/http'
 import BookingActions from '#model_management/actions/booking_actions'
-import BookingPaymentActions from '#model_management/actions/booking_payment_actions'
 import HttpStatusCodesEnum from '#common/enums/http_status_codes_enum'
 import {
   ERROR,
@@ -15,8 +14,7 @@ import logApplicationError from '#common/helper_functions/log_application_error'
 import PromotionRedemption from '#models/promotion_redemption'
 import { DateTime } from 'luxon'
 import NotificationDispatchClient from '#infrastructure_providers/internals/notification_dispatch_client'
-import app from '@adonisjs/core/services/app'
-import env from '#start/env'
+import usesDummyCheckout from '#common/helper_functions/uses_dummy_checkout'
 
 export default class CheckoutBookingController {
   async handle({ request, auth, response }: HttpContext) {
@@ -92,7 +90,7 @@ export default class CheckoutBookingController {
       }
     }
 
-    if (app.inDev && env.get('DB_CONNECTION', 'mysql') === 'sqlite') {
+    if (usesDummyCheckout()) {
       const dummyTransactionReference = `dummy-${randomUUID()}`
       const dummyCheckoutUrl = `https://example.com/metride/payment-success?reference=${dummyTransactionReference}`
 
@@ -128,23 +126,14 @@ export default class CheckoutBookingController {
       })
     }
 
-    const dbTransaction = await db.transaction()
-
     try {
-      await BookingPaymentActions.updateBookingPaymentRecord({
-        identifierOptions: {
-          identifier: booking.bookingPayment.id,
-          identifierType: 'id',
-        },
-        updatePayload: {
+      await booking.bookingPayment
+        .merge({
           systemGeneratedProviderReference: randomUUID(),
-          paymentProviderReference: initiateTransactionInformation?.transactionReference,
+          paymentProviderReference: initiateTransactionInformation!.transactionReference,
           amountPaid: 0,
-        },
-        dbTransactionOptions: { useTransaction: true, dbTransaction },
-      })
-
-      await dbTransaction.commit()
+        })
+        .save()
 
       return response.status(HttpStatusCodesEnum.OK).send({
         status_code: HttpStatusCodesEnum.OK,
@@ -156,7 +145,6 @@ export default class CheckoutBookingController {
         },
       })
     } catch (CheckoutBookingControllerError) {
-      await dbTransaction.rollback()
       console.log('CheckoutBookingControllerError -> ', CheckoutBookingControllerError)
       await logApplicationError(CheckoutBookingControllerError)
       return response.status(HttpStatusCodesEnum.INTERNAL_SERVER_ERROR).send({

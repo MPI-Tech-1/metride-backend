@@ -87,12 +87,14 @@ export default class SendBookingDriverAssignmentNotificationJob extends Job<Send
         await pushNotificationProvider.send({
           token: booking.customer.fcmToken!,
           notification: {
-            title: 'Assigned to Booking',
+            title: 'Driver assigned',
             body: customerNotification.content,
           },
           data: {
             identifier: customerNotification.identifier,
             content: customerNotification.content,
+            type: notificationType,
+            bookingIdentifier: booking.identifier,
           },
         })
       }

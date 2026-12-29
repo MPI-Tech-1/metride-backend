@@ -37,7 +37,7 @@ A customer can send a package from the mobile app, a driver carries it, and staf
 - R3.1 An eligible driver is approved, online, has a matching vehicle and has no active ride or delivery.
 - R3.2 Eligible drivers can list open deliveries and accept one. If two accept at once, exactly one succeeds.
 - R3.3 Staff can assign or replace the driver from the dashboard until the package is picked up.
-- R3.4 A driver assigned by staff is notified and accepts or declines. Declining returns the delivery to the open list, and that driver is not offered it again.
+- R3.4 A driver assigned by staff is notified and accepts or declines. The customer is told a rider was assigned, and again when they accept. Declining returns the delivery to the open list, and that driver is not offered it again.
 - R3.5 A driver with an active delivery is not offered rides, and the reverse.
 
 ### R4. Progress and proof of delivery

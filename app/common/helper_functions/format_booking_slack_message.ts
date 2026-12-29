@@ -44,13 +44,13 @@ export default function formatBookingSlackMessage(
 
   if (!hasEventShape(message)) {
     return {
-      text: `[${environment}] MET Ride Booking Update`,
+      text: `[${environment}] Drivis Booking Update`,
       blocks: [
         {
           type: 'section',
           text: {
             type: 'mrkdwn',
-            text: `*MET Ride Booking Update*`,
+            text: `*Drivis Booking Update*`,
           },
         },
         {

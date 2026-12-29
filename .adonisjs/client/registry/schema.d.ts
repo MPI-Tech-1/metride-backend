@@ -1279,6 +1279,18 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/booking/checkout_booking_with_card_controller').default['handle']>>>
     }
   }
+  'customer.bookings.check_booking_payment': {
+    methods: ["POST"]
+    pattern: '/api/v1/customer/bookings/:bookingIdentifier/checkout/check'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { bookingIdentifier: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/booking/check_booking_payment_controller').default['handle']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/booking/check_booking_payment_controller').default['handle']>>>
+    }
+  }
   'customer.bookings.apply_booking_promotion': {
     methods: ["POST"]
     pattern: '/api/v1/customer/bookings/:bookingIdentifier/promotion'
@@ -1411,6 +1423,18 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/profile/get_customer_profile_controller').default['handle']>>>
     }
   }
+  'customer.profile.update_push_token': {
+    methods: ["PUT"]
+    pattern: '/api/v1/customer/profile/push-token'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/customer/profile/update_push_token_request_validator').default)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/customer/profile/update_push_token_request_validator').default)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/profile/update_push_token_controller').default['handle']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/profile/update_push_token_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'customer.profile.update_profile': {
     methods: ["PATCH"]
     pattern: '/api/v1/customer/profile'
@@ -1505,6 +1529,18 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['checkout']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['checkout']>>>
+    }
+  }
+  'customer.deliveries.deliveries.check_payment': {
+    methods: ["POST"]
+    pattern: '/api/v1/customer/deliveries/:identifier/checkout/check'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['checkPayment']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['checkPayment']>>>
     }
   }
   'customer.deliveries.deliveries.cancel': {

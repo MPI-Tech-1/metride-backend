@@ -1,9 +1,7 @@
 import { randomInt, randomUUID } from 'node:crypto'
-import app from '@adonisjs/core/services/app'
 import db from '@adonisjs/lucid/services/db'
 import type { TransactionClientContract } from '@adonisjs/lucid/types/database'
 import { DateTime } from 'luxon'
-import env from '#start/env'
 import toSqlDateTime from '#common/helper_functions/to_sql_date_time'
 import logApplicationError from '#common/helper_functions/log_application_error'
 import { METRIDE_ADMIN_DASHBOARD_URL } from '#common/messages/system_messages'
@@ -20,6 +18,8 @@ import DriverSetting from '#models/driver_setting'
 import DriverVehicle from '#models/driver_vehicle'
 import DriverWallet from '#models/driver_wallet'
 import DriverWalletTransaction from '#models/driver_wallet_transaction'
+import usesDummyCheckout from '#common/helper_functions/uses_dummy_checkout'
+import BackgroundDispatchClient from '#infrastructure_providers/internals/background_dispatch_client'
 import DeliveryError from '#services/delivery/delivery_error'
 import DeliveryPricingService from '#services/delivery/delivery_pricing_service'
 import { availableDriversQuery, lockDriver } from '#services/delivery/driver_availability'
@@ -196,7 +196,8 @@ export default class DeliveryService {
       throw DeliveryError.conflict('This delivery is not waiting for a payment.')
     }
     // Reusing the open checkout means a payment can never arrive for a forgotten reference.
-    if (payment.status === 'pending' && payment.checkoutUrl) {
+    const isDummy = payment.paymentProviderReference?.startsWith('dummy-') ?? false
+    if (payment.status === 'pending' && payment.checkoutUrl && isDummy === usesDummyCheckout()) {
       return {
         checkoutUrl: payment.checkoutUrl,
         transactionReference: payment.paymentProviderReference,
@@ -206,7 +207,7 @@ export default class DeliveryService {
     let checkoutUrl: string
     let transactionReference: string
 
-    if (app.inDev && env.get('DB_CONNECTION', 'mysql') === 'sqlite') {
+    if (usesDummyCheckout()) {
       transactionReference = `dummy-${randomUUID()}`
       checkoutUrl = `https://example.com/metride/payment-success?reference=${transactionReference}`
     } else {
@@ -230,6 +231,14 @@ export default class DeliveryService {
     })
     await payment.save()
     return { checkoutUrl, transactionReference }
+  }
+
+  /** Asks the payment provider about this payment, in case its webhook is late or lost. */
+  static async checkPayment(identifier: string, customerId: number) {
+    const { payment } = await this.find(identifier, { customerId })
+    const reference = payment.paymentProviderReference
+    if (payment.status !== 'pending' || !reference || reference.startsWith('dummy-')) return
+    await BackgroundDispatchClient.processBookingPaymentJob({ paymentProviderReference: reference })
   }
 
   /** Records a card payment the provider has already verified. Safe to repeat. */

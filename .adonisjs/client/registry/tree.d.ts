@@ -160,6 +160,7 @@ export interface ApiDefinition {
     }
     bookings: {
       checkoutBookingWithCard: typeof routes['customer.bookings.checkout_booking_with_card']
+      checkBookingPayment: typeof routes['customer.bookings.check_booking_payment']
       applyBookingPromotion: typeof routes['customer.bookings.apply_booking_promotion']
       removeBookingPromotion: typeof routes['customer.bookings.remove_booking_promotion']
       submitBookingReview: typeof routes['customer.bookings.submit_booking_review']
@@ -175,6 +176,7 @@ export interface ApiDefinition {
     profile: {
       fetchRideStatistics: typeof routes['customer.profile.fetch_ride_statistics']
       getProfile: typeof routes['customer.profile.get_profile']
+      updatePushToken: typeof routes['customer.profile.update_push_token']
       updateProfile: typeof routes['customer.profile.update_profile']
     }
     notifications: {
@@ -188,6 +190,7 @@ export interface ApiDefinition {
         index: typeof routes['customer.deliveries.deliveries.index']
         show: typeof routes['customer.deliveries.deliveries.show']
         checkout: typeof routes['customer.deliveries.deliveries.checkout']
+        checkPayment: typeof routes['customer.deliveries.deliveries.check_payment']
         cancel: typeof routes['customer.deliveries.deliveries.cancel']
       }
     }

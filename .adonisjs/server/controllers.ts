@@ -183,6 +183,7 @@ export const controllers = {
       },
       booking: {
         ApplyBookingPromotion: () => import('#controllers/v1/customer/booking/apply_booking_promotion_controller'),
+        CheckBookingPayment: () => import('#controllers/v1/customer/booking/check_booking_payment_controller'),
         CheckoutBookingWithCard: () => import('#controllers/v1/customer/booking/checkout_booking_with_card_controller'),
         CreateBooking: () => import('#controllers/v1/customer/booking/create_booking_controller'),
         CreateInstantBooking: () => import('#controllers/v1/customer/booking/create_instant_booking_controller'),
@@ -210,6 +211,7 @@ export const controllers = {
         FetchCustomerRideStatistics: () => import('#controllers/v1/customer/profile/fetch_customer_ride_statistics_controller'),
         GetCustomerProfile: () => import('#controllers/v1/customer/profile/get_customer_profile_controller'),
         UpdateCustomerProfile: () => import('#controllers/v1/customer/profile/update_customer_profile_controller'),
+        UpdatePushToken: () => import('#controllers/v1/customer/profile/update_push_token_controller'),
       },
       promotion: {
         ValidatePromotion: () => import('#controllers/v1/customer/promotion/validate_promotion_controller'),

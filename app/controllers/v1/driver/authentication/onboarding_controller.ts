@@ -128,7 +128,7 @@ export default class OnboardingController {
       return response.status(HttpStatusCodesEnum.CREATED).send({
         status_code: HttpStatusCodesEnum.CREATED,
         status: SUCCESS,
-        message: 'Welcome to metride',
+        message: 'Welcome to Drivis',
         results: mutatedDriverPayload,
       })
     } catch (OnboardingControllerError) {

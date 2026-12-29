@@ -11,6 +11,8 @@ const CreateInstantBookingController = () =>
   import('#controllers/v1/customer/booking/create_instant_booking_controller')
 const CheckoutBookingWithCardController = () =>
   import('#controllers/v1/customer/booking/checkout_booking_with_card_controller')
+const CheckBookingPaymentController = () =>
+  import('#controllers/v1/customer/booking/check_booking_payment_controller')
 const FetchBookingsController = () =>
   import('#controllers/v1/customer/booking/fetch_bookings_controller')
 const GetBookingController = () => import('#controllers/v1/customer/booking/get_booking_controller')
@@ -22,6 +24,7 @@ const RemoveBookingPromotionController = () =>
 router
   .group(() => {
     router.post('/bookings/:bookingIdentifier/checkout/card', [CheckoutBookingWithCardController])
+    router.post('/bookings/:bookingIdentifier/checkout/check', [CheckBookingPaymentController])
     router.post('/bookings/:bookingIdentifier/promotion', [ApplyBookingPromotionController])
     router.delete('/bookings/:bookingIdentifier/promotion', [RemoveBookingPromotionController])
     router.post('/bookings/:bookingIdentifier/reviews', [SubmitBookingReviewController])
