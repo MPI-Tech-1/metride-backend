@@ -3,12 +3,14 @@ import db from '@adonisjs/lucid/services/db'
 import type { TransactionClientContract } from '@adonisjs/lucid/types/database'
 import { DateTime } from 'luxon'
 import toSqlDateTime from '#common/helper_functions/to_sql_date_time'
+import type { DeliverySlackEvent } from '#common/helper_functions/format_delivery_slack_message'
 import logApplicationError from '#common/helper_functions/log_application_error'
 import { METRIDE_ADMIN_DASHBOARD_URL } from '#common/messages/system_messages'
 import configureCardPaymentProvider from '#infrastructure_providers/helpers/configure_card_payment_provider'
 import SendDeliveryNotificationJob, {
   type DeliveryNotificationEvent,
 } from '#jobs/notification/delivery/send_delivery_notification_job'
+import SendDeliverySlackMessageJob from '#jobs/notification/delivery/send_delivery_slack_message_job'
 import Delivery from '#models/delivery'
 import DeliveryDecline from '#models/delivery_decline'
 import DeliveryEvent, { type DeliveryActorType } from '#models/delivery_event'
@@ -152,6 +154,7 @@ export default class DeliveryService {
     }
 
     const delivery = await this.find(identifier)
+    await this.tellTeam(delivery.id, 'delivery_created')
     if (status === 'searching') await this.notify(delivery.id, 'open')
     return { delivery, isNew: true }
   }
@@ -282,7 +285,10 @@ export default class DeliveryService {
       return true
     })
 
-    if (isOpen) await this.notify(payment.deliveryId, 'open')
+    if (isOpen) {
+      await this.tellTeam(payment.deliveryId, 'delivery_paid')
+      await this.notify(payment.deliveryId, 'open')
+    }
   }
 
   static async failCardPayment(paymentProviderReference: string) {
@@ -693,6 +699,16 @@ export default class DeliveryService {
       await SendDeliveryNotificationJob.dispatch({ deliveryId, event, driverId: driverId ?? null })
     } catch (error) {
       console.log('DeliveryService.notify -> ', error)
+      await logApplicationError(error)
+    }
+  }
+
+  /** Slack trouble must not stop a delivery. */
+  private static async tellTeam(deliveryId: number, event: DeliverySlackEvent) {
+    try {
+      await SendDeliverySlackMessageJob.dispatch({ deliveryId, event })
+    } catch (error) {
+      console.log('DeliveryService.tellTeam -> ', error)
       await logApplicationError(error)
     }
   }

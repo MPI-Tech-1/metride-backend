@@ -46,6 +46,7 @@ A customer can send a package from the mobile app, a driver carries it, and staf
 - R4.3 The driver completes the delivery by entering the code. Five wrong attempts lock code entry until staff step in.
 - R4.4 Staff can complete a delivery without the code, or mark it failed, by giving a reason. The admin and reason are recorded.
 - R4.5 Every status change is recorded with its time and who made it.
+- R4.6 The team gets a Slack message, in the ride updates channel, when a parcel is requested and when its card payment is confirmed. It never contains the delivery code, the recipient's details or the note. A Slack failure does not affect the delivery.
 
 ### R5. Cancellation
 - R5.1 The customer can cancel free of charge until the package is picked up. After that only staff can stop it.
