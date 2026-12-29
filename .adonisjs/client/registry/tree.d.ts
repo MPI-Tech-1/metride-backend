@@ -72,11 +72,16 @@ export interface ApiDefinition {
     }
     dashboard: {
       fetchDashboardOverview: typeof routes['admin.dashboard.fetch_dashboard_overview']
+      operationsDashboard: {
+        summary: typeof routes['admin.dashboard.operations_dashboard.summary']
+        trends: typeof routes['admin.dashboard.operations_dashboard.trends']
+      }
       fetchCustomerMetrics: typeof routes['admin.dashboard.fetch_customer_metrics']
       fetchDriverMetrics: typeof routes['admin.dashboard.fetch_driver_metrics']
       fetchBookingMetrics: typeof routes['admin.dashboard.fetch_booking_metrics']
       fetchPayoutMetrics: typeof routes['admin.dashboard.fetch_payout_metrics']
       fetchWalletTransactionMetrics: typeof routes['admin.dashboard.fetch_wallet_transaction_metrics']
+      activity: typeof routes['admin.dashboard.activity']
     }
     vehicleManagement: {
       addVehiclePhoto: typeof routes['admin.vehicle_management.add_vehicle_photo']

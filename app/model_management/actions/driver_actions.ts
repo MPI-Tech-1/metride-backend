@@ -122,10 +122,16 @@ export default class DriverActions {
     if (filterRecordOptionsPayload?.searchQuery) {
       const searchValue = `${filterRecordOptionsPayload.searchQuery}%`
 
-      driverQuery
-        .whereILike('first_name', searchValue)
-        .orWhereILike('last_name', searchValue)
-        .orWhereILike('email', searchValue)
+      driverQuery.where((search) => {
+        search
+          .whereILike('first_name', searchValue)
+          .orWhereILike('last_name', searchValue)
+          .orWhereILike('email', searchValue)
+      })
+    }
+
+    if (filterRecordOptionsPayload?.status) {
+      driverQuery.where('status', filterRecordOptionsPayload.status)
     }
 
     if (typeof filterRecordOptionsPayload?.isDriverActiveForTrip === 'boolean') {

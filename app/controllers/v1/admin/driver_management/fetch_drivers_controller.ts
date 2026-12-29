@@ -11,12 +11,14 @@ export default class FetchDriversController {
       page = 1,
       limit = 10,
       searchQuery,
+      status,
     } = await request.validateUsing(ListDriversRequestValidator)
 
     try {
       const { driverPayload: drivers, paginationMeta } = await DriverActions.listDrivers({
         filterRecordOptionsPayload: {
           searchQuery,
+          status,
         },
         paginationPayload: {
           page,

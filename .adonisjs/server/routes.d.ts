@@ -56,11 +56,14 @@ export type ScannedRoutes = {
     'admin.wallet_management.approve_wallet_payout': { paramsTuple: [ParamValue]; params: {'withdrawalRequestIdentifier': ParamValue} }
     'admin.wallet_management.reject_wallet_payout': { paramsTuple: [ParamValue]; params: {'withdrawalRequestIdentifier': ParamValue} }
     'admin.dashboard.fetch_dashboard_overview': { paramsTuple?: []; params?: {} }
+    'admin.dashboard.operations_dashboard.summary': { paramsTuple?: []; params?: {} }
+    'admin.dashboard.operations_dashboard.trends': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_customer_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_driver_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_booking_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_payout_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_wallet_transaction_metrics': { paramsTuple?: []; params?: {} }
+    'admin.dashboard.activity': { paramsTuple?: []; params?: {} }
     'admin.vehicle_management.add_vehicle_photo': { paramsTuple?: []; params?: {} }
     'admin.vehicle_management.fetch_vehicle_photos': { paramsTuple?: []; params?: {} }
     'admin.vehicle_management.delete_vehicle_photo': { paramsTuple: [ParamValue]; params: {'photoIdentifier': ParamValue} }
@@ -268,11 +271,14 @@ export type ScannedRoutes = {
     'admin.wallet_management.get_wallet_transaction': { paramsTuple: [ParamValue]; params: {'transactionIdentifier': ParamValue} }
     'admin.wallet_management.fetch_wallet_withdrawal_requests': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_dashboard_overview': { paramsTuple?: []; params?: {} }
+    'admin.dashboard.operations_dashboard.summary': { paramsTuple?: []; params?: {} }
+    'admin.dashboard.operations_dashboard.trends': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_customer_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_driver_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_booking_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_payout_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_wallet_transaction_metrics': { paramsTuple?: []; params?: {} }
+    'admin.dashboard.activity': { paramsTuple?: []; params?: {} }
     'admin.vehicle_management.fetch_vehicle_photos': { paramsTuple?: []; params?: {} }
     'admin.investment_management.fetch_investors': { paramsTuple?: []; params?: {} }
     'admin.investment_management.get_investor': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
@@ -350,11 +356,14 @@ export type ScannedRoutes = {
     'admin.wallet_management.get_wallet_transaction': { paramsTuple: [ParamValue]; params: {'transactionIdentifier': ParamValue} }
     'admin.wallet_management.fetch_wallet_withdrawal_requests': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_dashboard_overview': { paramsTuple?: []; params?: {} }
+    'admin.dashboard.operations_dashboard.summary': { paramsTuple?: []; params?: {} }
+    'admin.dashboard.operations_dashboard.trends': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_customer_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_driver_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_booking_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_payout_metrics': { paramsTuple?: []; params?: {} }
     'admin.dashboard.fetch_wallet_transaction_metrics': { paramsTuple?: []; params?: {} }
+    'admin.dashboard.activity': { paramsTuple?: []; params?: {} }
     'admin.vehicle_management.fetch_vehicle_photos': { paramsTuple?: []; params?: {} }
     'admin.investment_management.fetch_investors': { paramsTuple?: []; params?: {} }
     'admin.investment_management.get_investor': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }

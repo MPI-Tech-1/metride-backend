@@ -318,6 +318,18 @@ const routes = {
     tokens: [{"old":"/api/v1/admins/dashboard/overview","type":0,"val":"api","end":""},{"old":"/api/v1/admins/dashboard/overview","type":0,"val":"v1","end":""},{"old":"/api/v1/admins/dashboard/overview","type":0,"val":"admins","end":""},{"old":"/api/v1/admins/dashboard/overview","type":0,"val":"dashboard","end":""},{"old":"/api/v1/admins/dashboard/overview","type":0,"val":"overview","end":""}],
     types: placeholder as Registry['admin.dashboard.fetch_dashboard_overview']['types'],
   },
+  'admin.dashboard.operations_dashboard.summary': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/admins/dashboard/summary',
+    tokens: [{"old":"/api/v1/admins/dashboard/summary","type":0,"val":"api","end":""},{"old":"/api/v1/admins/dashboard/summary","type":0,"val":"v1","end":""},{"old":"/api/v1/admins/dashboard/summary","type":0,"val":"admins","end":""},{"old":"/api/v1/admins/dashboard/summary","type":0,"val":"dashboard","end":""},{"old":"/api/v1/admins/dashboard/summary","type":0,"val":"summary","end":""}],
+    types: placeholder as Registry['admin.dashboard.operations_dashboard.summary']['types'],
+  },
+  'admin.dashboard.operations_dashboard.trends': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/admins/dashboard/trends',
+    tokens: [{"old":"/api/v1/admins/dashboard/trends","type":0,"val":"api","end":""},{"old":"/api/v1/admins/dashboard/trends","type":0,"val":"v1","end":""},{"old":"/api/v1/admins/dashboard/trends","type":0,"val":"admins","end":""},{"old":"/api/v1/admins/dashboard/trends","type":0,"val":"dashboard","end":""},{"old":"/api/v1/admins/dashboard/trends","type":0,"val":"trends","end":""}],
+    types: placeholder as Registry['admin.dashboard.operations_dashboard.trends']['types'],
+  },
   'admin.dashboard.fetch_customer_metrics': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/admins/dashboard/customer-metrics',
@@ -347,6 +359,12 @@ const routes = {
     pattern: '/api/v1/admins/dashboard/wallet-transaction-metrics',
     tokens: [{"old":"/api/v1/admins/dashboard/wallet-transaction-metrics","type":0,"val":"api","end":""},{"old":"/api/v1/admins/dashboard/wallet-transaction-metrics","type":0,"val":"v1","end":""},{"old":"/api/v1/admins/dashboard/wallet-transaction-metrics","type":0,"val":"admins","end":""},{"old":"/api/v1/admins/dashboard/wallet-transaction-metrics","type":0,"val":"dashboard","end":""},{"old":"/api/v1/admins/dashboard/wallet-transaction-metrics","type":0,"val":"wallet-transaction-metrics","end":""}],
     types: placeholder as Registry['admin.dashboard.fetch_wallet_transaction_metrics']['types'],
+  },
+  'admin.dashboard.activity': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/admins/dashboard/activity',
+    tokens: [{"old":"/api/v1/admins/dashboard/activity","type":0,"val":"api","end":""},{"old":"/api/v1/admins/dashboard/activity","type":0,"val":"v1","end":""},{"old":"/api/v1/admins/dashboard/activity","type":0,"val":"admins","end":""},{"old":"/api/v1/admins/dashboard/activity","type":0,"val":"dashboard","end":""},{"old":"/api/v1/admins/dashboard/activity","type":0,"val":"activity","end":""}],
+    types: placeholder as Registry['admin.dashboard.activity']['types'],
   },
   'admin.vehicle_management.add_vehicle_photo': {
     methods: ["POST"],

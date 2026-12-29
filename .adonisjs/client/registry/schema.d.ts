@@ -631,6 +631,30 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/dashboard/fetch_dashboard_overview_controller').default['handle']>>>
     }
   }
+  'admin.dashboard.operations_dashboard.summary': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/admins/dashboard/summary'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/dashboard/operations_dashboard_controller').default['summary']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/dashboard/operations_dashboard_controller').default['summary']>>>
+    }
+  }
+  'admin.dashboard.operations_dashboard.trends': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/admins/dashboard/trends'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/v1/admin/dashboard/operations_dashboard_validators').trendsValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/dashboard/operations_dashboard_controller').default['trends']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/dashboard/operations_dashboard_controller').default['trends']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'admin.dashboard.fetch_customer_metrics': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/admins/dashboard/customer-metrics'
@@ -689,6 +713,18 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/dashboard/fetch_wallet_transaction_metrics_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/dashboard/fetch_wallet_transaction_metrics_controller').default['handle']>>>
+    }
+  }
+  'admin.dashboard.activity': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/admins/dashboard/activity'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/v1/admin/dashboard/operations_dashboard_validators').activityValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/dashboard/operations_dashboard_controller').default['activity']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/dashboard/operations_dashboard_controller').default['activity']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.vehicle_management.add_vehicle_photo': {

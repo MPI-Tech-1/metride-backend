@@ -19,21 +19,21 @@ Implements [design.md](design.md). Each phase leaves all apps working. Branch `f
 - [ ] 2.9 Run the migrations and API tests against MySQL, which production uses
 
 ## Phase 3: Customer app
-- [ ] 3.1 Data and domain layers, dependency setup
-- [ ] 3.2 Request and review screens (R7.2, D4 wording)
-- [ ] 3.3 Card checkout
-- [ ] 3.4 Searching and tracking (R7.1)
-- [ ] 3.5 Deliveries tab and return to an active delivery (R7.3)
+- [x] 3.1 Data and domain layers, dependency setup
+- [x] 3.2 Request and review screens (R7.2, D4 wording)
+- [x] 3.3 Card checkout
+- [x] 3.4 Searching and tracking (R7.1)
+- [x] 3.5 Deliveries tab and return to an active delivery (R7.3)
 
 ## Phase 4: Admin dashboard
-- [ ] 4.1 Deliveries list, filters and metric cards (R8.1)
-- [ ] 4.2 Detail page and actions (R8.2)
-- [ ] 4.3 Delivery rates page (R8.3)
-- [ ] 4.4 Navigation and role rules (R8.4)
+- [x] 4.1 Deliveries list, filters and metric cards (R8.1)
+- [x] 4.2 Detail page and actions (R8.2)
+- [x] 4.3 Delivery rates page (R8.3)
+- [x] 4.4 Navigation and role rules (R8.4)
 
 ## Phase 5: Verify
 - [x] 5.1 Backend: tests and typecheck pass; no new lint problems
-- [ ] 5.2 Customer app: `flutter analyze` has no new issues, and no mock values remain
-- [ ] 5.3 Dashboard: typecheck and build pass
+- [x] 5.2 Customer app: `flutter analyze` has no new issues, and no mock values remain
+- [x] 5.3 Dashboard: typecheck and build pass
 - [ ] 5.4 Full journey for cash and card, locally
 - [ ] 5.5 Existing ride journey still works (R9)

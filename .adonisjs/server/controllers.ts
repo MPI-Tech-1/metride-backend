@@ -30,6 +30,7 @@ export const controllers = {
         FetchDriverMetrics: () => import('#controllers/v1/admin/dashboard/fetch_driver_metrics_controller'),
         FetchPayoutMetrics: () => import('#controllers/v1/admin/dashboard/fetch_payout_metrics_controller'),
         FetchWalletTransactionMetrics: () => import('#controllers/v1/admin/dashboard/fetch_wallet_transaction_metrics_controller'),
+        OperationsDashboard: () => import('#controllers/v1/admin/dashboard/operations_dashboard_controller'),
       },
       delivery: {
         Deliveries: () => import('#controllers/v1/admin/delivery/deliveries_controller'),

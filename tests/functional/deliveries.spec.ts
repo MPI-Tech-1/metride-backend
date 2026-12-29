@@ -49,7 +49,7 @@ function api(client: ApiClient) {
     const request = client[method](url)
       .withGuard(guard)
       .loginAs(user as never)
-    return method === 'get' ? await request : await request.json(body)
+    return method === 'get' ? await request : await request.json(body as never)
   }
   return {
     customer: send.bind(null, 'customer'),
