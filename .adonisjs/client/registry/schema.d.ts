@@ -1447,6 +1447,18 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/profile/update_customer_profile_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'customer.profile.delete_account': {
+    methods: ["DELETE"]
+    pattern: '/api/v1/customer/profile'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/common/delete_account_request_validator').default)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/common/delete_account_request_validator').default)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/profile/delete_customer_account_controller').default['handle']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/profile/delete_customer_account_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'customer.notifications.fetch_notifications': {
     methods: ["GET","HEAD"]
     pattern: '/api/v1/customer/notifications'
@@ -1733,6 +1745,18 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/driver/profile/get_profile_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/driver/profile/get_profile_controller').default['handle']>>>
+    }
+  }
+  'driver.profile.delete_driver_account': {
+    methods: ["DELETE"]
+    pattern: '/api/v1/drivers/profile'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/common/delete_account_request_validator').default)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/common/delete_account_request_validator').default)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/driver/profile/delete_driver_account_controller').default['handle']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/driver/profile/delete_driver_account_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'driver.notifications.fetch_notifications': {

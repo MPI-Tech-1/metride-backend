@@ -45,6 +45,12 @@ export default class AbstractModel extends BaseModel {
     await this.save()
   }
 
+  /**
+   * True for people: a past ride still needs a customer to show, even a deleted one, whose
+   * name has been replaced by then. Lists and searches never include deleted records.
+   */
+  static keepsDeletedInRelations = false
+
   @beforeFind()
   public static softDeletesFind = (query: ModelQueryBuilderContract<typeof BaseModel>) => {
     query.whereNull('deleted_at')
@@ -52,6 +58,10 @@ export default class AbstractModel extends BaseModel {
 
   @beforeFetch()
   public static softDeletesFetch = (query: ModelQueryBuilderContract<typeof BaseModel>) => {
+    const { isRelatedPreloadQuery } = query as { isRelatedPreloadQuery?: boolean }
+    if (isRelatedPreloadQuery && (query.model as typeof AbstractModel).keepsDeletedInRelations) {
+      return
+    }
     query.whereNull('deleted_at')
   }
 

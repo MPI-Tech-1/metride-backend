@@ -726,6 +726,12 @@ const routes = {
     tokens: [{"old":"/api/v1/customer/profile","type":0,"val":"api","end":""},{"old":"/api/v1/customer/profile","type":0,"val":"v1","end":""},{"old":"/api/v1/customer/profile","type":0,"val":"customer","end":""},{"old":"/api/v1/customer/profile","type":0,"val":"profile","end":""}],
     types: placeholder as Registry['customer.profile.update_profile']['types'],
   },
+  'customer.profile.delete_account': {
+    methods: ["DELETE"],
+    pattern: '/api/v1/customer/profile',
+    tokens: [{"old":"/api/v1/customer/profile","type":0,"val":"api","end":""},{"old":"/api/v1/customer/profile","type":0,"val":"v1","end":""},{"old":"/api/v1/customer/profile","type":0,"val":"customer","end":""},{"old":"/api/v1/customer/profile","type":0,"val":"profile","end":""}],
+    types: placeholder as Registry['customer.profile.delete_account']['types'],
+  },
   'customer.notifications.fetch_notifications': {
     methods: ["GET","HEAD"],
     pattern: '/api/v1/customer/notifications',
@@ -869,6 +875,12 @@ const routes = {
     pattern: '/api/v1/drivers/profile',
     tokens: [{"old":"/api/v1/drivers/profile","type":0,"val":"api","end":""},{"old":"/api/v1/drivers/profile","type":0,"val":"v1","end":""},{"old":"/api/v1/drivers/profile","type":0,"val":"drivers","end":""},{"old":"/api/v1/drivers/profile","type":0,"val":"profile","end":""}],
     types: placeholder as Registry['driver.profile.get_profile']['types'],
+  },
+  'driver.profile.delete_driver_account': {
+    methods: ["DELETE"],
+    pattern: '/api/v1/drivers/profile',
+    tokens: [{"old":"/api/v1/drivers/profile","type":0,"val":"api","end":""},{"old":"/api/v1/drivers/profile","type":0,"val":"v1","end":""},{"old":"/api/v1/drivers/profile","type":0,"val":"drivers","end":""},{"old":"/api/v1/drivers/profile","type":0,"val":"profile","end":""}],
+    types: placeholder as Registry['driver.profile.delete_driver_account']['types'],
   },
   'driver.notifications.fetch_notifications': {
     methods: ["GET","HEAD"],

@@ -113,6 +113,10 @@ export default class AdminActions {
   }
 
   public static async deleteAdminAuthenticationToken(adminId: number) {
-    await db.from('auth_access_tokens').where('tokenable_id', adminId).delete()
+    await db
+      .from('auth_access_tokens')
+      .where('type', 'admin_token')
+      .where('tokenable_id', adminId)
+      .delete()
   }
 }

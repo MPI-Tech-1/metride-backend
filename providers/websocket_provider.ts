@@ -1,8 +1,6 @@
 import type { ApplicationService } from '@adonisjs/core/types'
 import WebsocketServer from '#infrastructure_providers/internals/websocket_server'
-import { registerCustomerSocketHandler } from '#socket_handlers/register_customer_socket_handler'
-import { logBookingGpsCoordinatesSocketHandler } from '#socket_handlers/log_booking_gps_coordinates_socket_handler'
-import { joinAdminRoomSocketHandler } from '#socket_handlers/join_admin_room_socket_handler'
+import { registerLiveConnections } from '#socket_handlers/register_live_connections'
 
 export default class WebsocketProvider {
   constructor(protected app: ApplicationService) {}
@@ -35,15 +33,7 @@ export default class WebsocketProvider {
       }
 
       WebsocketServer.boot(httpServer)
-      const io = WebsocketServer.getInstanceOfServer()
-
-      io.on('connection', async (socket) => {
-        console.log('New Websocket Connection => ', socket.id)
-
-        joinAdminRoomSocketHandler(socket)
-        await registerCustomerSocketHandler(socket)
-        await logBookingGpsCoordinatesSocketHandler(io, socket)
-      })
+      registerLiveConnections(WebsocketServer.getInstanceOfServer())
     }
   }
 

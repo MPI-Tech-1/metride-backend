@@ -124,6 +124,7 @@ export type ScannedRoutes = {
     'customer.profile.get_profile': { paramsTuple?: []; params?: {} }
     'customer.profile.update_push_token': { paramsTuple?: []; params?: {} }
     'customer.profile.update_profile': { paramsTuple?: []; params?: {} }
+    'customer.profile.delete_account': { paramsTuple?: []; params?: {} }
     'customer.notifications.fetch_notifications': { paramsTuple?: []; params?: {} }
     'customer.notifications.mark_notification_as_read': { paramsTuple: [ParamValue]; params: {'notificationIdentifier': ParamValue} }
     'customer.deliveries.deliveries.quote': { paramsTuple?: []; params?: {} }
@@ -148,6 +149,7 @@ export type ScannedRoutes = {
     'driver.profile.get_documents': { paramsTuple?: []; params?: {} }
     'driver.profile.update_documents': { paramsTuple?: []; params?: {} }
     'driver.profile.get_profile': { paramsTuple?: []; params?: {} }
+    'driver.profile.delete_driver_account': { paramsTuple?: []; params?: {} }
     'driver.notifications.fetch_notifications': { paramsTuple?: []; params?: {} }
     'driver.notifications.mark_notification_as_read': { paramsTuple: [ParamValue]; params: {'notificationIdentifier': ParamValue} }
     'driver.bookings.fetch_bookings': { paramsTuple?: []; params?: {} }
@@ -425,6 +427,8 @@ export type ScannedRoutes = {
     'admin.vehicle_management.delete_vehicle_photo': { paramsTuple: [ParamValue]; params: {'photoIdentifier': ParamValue} }
     'admin.investment_management.delete_investor_vehicle': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'customer.bookings.remove_booking_promotion': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
+    'customer.profile.delete_account': { paramsTuple?: []; params?: {} }
+    'driver.profile.delete_driver_account': { paramsTuple?: []; params?: {} }
   }
   PATCH: {
     'admin.customer_management.customers.update_customer': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }

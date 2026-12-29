@@ -159,7 +159,11 @@ export default class DriverActions {
   }
 
   public static async deleteDriverAuthenticationToken(driverId: number) {
-    await db.from('auth_access_tokens').where('tokenable_id', driverId).delete()
+    await db
+      .from('auth_access_tokens')
+      .where('type', 'driver_token')
+      .where('tokenable_id', driverId)
+      .delete()
   }
 
   public static async getDriverMetrics(): Promise<{

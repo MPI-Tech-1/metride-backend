@@ -1,6 +1,8 @@
 import router from '@adonisjs/core/services/router'
 import { middleware } from '#start/kernel'
 const GetProfileController = () => import('#controllers/v1/driver/profile/get_profile_controller')
+const DeleteDriverAccountController = () =>
+  import('#controllers/v1/driver/profile/delete_driver_account_controller')
 
 const GetPersonalInformationController = () =>
   import('#controllers/v1/driver/profile/personal_information/get_personal_information_controller')
@@ -41,6 +43,7 @@ router
     router.patch('/documents', [UpdateDocumentsController])
 
     router.get('/', [GetProfileController])
+    router.delete('/', [DeleteDriverAccountController])
   })
   .prefix('/api/v1/drivers/profile')
   .as('driver.profile')

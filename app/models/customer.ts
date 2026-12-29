@@ -6,6 +6,8 @@ import AbstractModel from '#models/abstract_model'
 import { DateTime } from 'luxon'
 
 export default class Customer extends AbstractModel {
+  static keepsDeletedInRelations = true
+
   @column()
   declare firstName: string
 
@@ -37,5 +39,7 @@ export default class Customer extends AbstractModel {
 
   static accessTokens = DbAccessTokensProvider.forModel(Customer, {
     table: 'auth_access_tokens',
+    // Every kind of account shares this table, so a token must say whose it is.
+    type: 'customer_token',
   })
 }

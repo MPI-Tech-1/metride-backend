@@ -208,6 +208,7 @@ export const controllers = {
         },
       },
       profile: {
+        DeleteCustomerAccount: () => import('#controllers/v1/customer/profile/delete_customer_account_controller'),
         FetchCustomerRideStatistics: () => import('#controllers/v1/customer/profile/fetch_customer_ride_statistics_controller'),
         GetCustomerProfile: () => import('#controllers/v1/customer/profile/get_customer_profile_controller'),
         UpdateCustomerProfile: () => import('#controllers/v1/customer/profile/update_customer_profile_controller'),
@@ -260,6 +261,7 @@ export const controllers = {
           GetBankAccount: () => import('#controllers/v1/driver/profile/bank_account/get_bank_account_controller'),
           UpdateBankAccount: () => import('#controllers/v1/driver/profile/bank_account/update_bank_account_controller'),
         },
+        DeleteDriverAccount: () => import('#controllers/v1/driver/profile/delete_driver_account_controller'),
         documents: {
           GetDocuments: () => import('#controllers/v1/driver/profile/documents/get_documents_controller'),
           UpdateDocuments: () => import('#controllers/v1/driver/profile/documents/update_documents_controller'),
