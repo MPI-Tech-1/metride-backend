@@ -37,7 +37,7 @@ A customer can send a package from the mobile app, a driver carries it, and staf
 - R3.1 An eligible driver is approved, online, has a matching vehicle and has no active ride or delivery.
 - R3.2 Eligible drivers can list open deliveries and accept one. If two accept at once, exactly one succeeds.
 - R3.3 Staff can assign or replace the driver from the dashboard until the package is picked up.
-- R3.4 A driver assigned by staff is notified and accepts or declines. Declining returns the delivery to the open list, and that driver is not offered it again.
+- R3.4 A driver assigned by staff is notified and accepts or declines. The customer is told a rider was assigned, and again when they accept. Declining returns the delivery to the open list, and that driver is not offered it again.
 - R3.5 A driver with an active delivery is not offered rides, and the reverse.
 
 ### R4. Progress and proof of delivery
@@ -46,6 +46,7 @@ A customer can send a package from the mobile app, a driver carries it, and staf
 - R4.3 The driver completes the delivery by entering the code. Five wrong attempts lock code entry until staff step in.
 - R4.4 Staff can complete a delivery without the code, or mark it failed, by giving a reason. The admin and reason are recorded.
 - R4.5 Every status change is recorded with its time and who made it.
+- R4.6 The team gets a Slack message, in the ride updates channel, when a parcel is requested and when its card payment is confirmed. It never contains the delivery code, the recipient's details or the note. A Slack failure does not affect the delivery.
 
 ### R5. Cancellation
 - R5.1 The customer can cancel free of charge until the package is picked up. After that only staff can stop it.

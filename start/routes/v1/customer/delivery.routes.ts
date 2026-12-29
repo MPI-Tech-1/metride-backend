@@ -10,6 +10,7 @@ router
     router.get('/', [DeliveriesController, 'index'])
     router.get('/:identifier', [DeliveriesController, 'show'])
     router.post('/:identifier/checkout', [DeliveriesController, 'checkout'])
+    router.post('/:identifier/checkout/check', [DeliveriesController, 'checkPayment'])
     router.post('/:identifier/cancel', [DeliveriesController, 'cancel'])
   })
   .prefix('/api/v1/customer/deliveries')

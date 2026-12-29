@@ -23,7 +23,7 @@ export default class SlackBookingUpdateLoggerProvider implements BookingUpdateLo
           type: 'section',
           text: {
             type: 'mrkdwn',
-            text: `*🚨 [${this.environment}] MET Ride Error Alert*`,
+            text: `*🚨 [${this.environment}] Drivis Error Alert*`,
           },
         },
         {
@@ -62,7 +62,7 @@ export default class SlackBookingUpdateLoggerProvider implements BookingUpdateLo
       }
 
       const payload = {
-        text: `🚨 [${this.environment}] MET Ride Error Alert`,
+        text: `🚨 [${this.environment}] Drivis Error Alert`,
         blocks: messageBlocks,
       }
 

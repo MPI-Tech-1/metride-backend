@@ -71,6 +71,13 @@ export default class DeliveriesController {
     }))
   }
 
+  async checkPayment({ params, response, auth }: HttpContext) {
+    return respondToDeliveryRequest(response, async () => {
+      await DeliveryService.checkPayment(params.identifier, auth.use('customer').user!.id)
+      return { message: 'We are checking your payment.', results: null }
+    })
+  }
+
   async cancel({ params, request, response, auth }: HttpContext) {
     const { reason } = await request.validateUsing(optionalReasonValidator)
     return respondToDeliveryRequest(response, async () => {

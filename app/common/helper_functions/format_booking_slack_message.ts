@@ -1,3 +1,6 @@
+import formatDeliverySlackMessage, {
+  isDeliverySlackMessage,
+} from '#common/helper_functions/format_delivery_slack_message'
 import formatKoboToNairaDisplay from '#common/helper_functions/format_kobo_to_naira_display'
 
 function normalizeValue(value: unknown): string {
@@ -40,17 +43,19 @@ export default function formatBookingSlackMessage(
   message: unknown,
   environment: string
 ): { text: string; blocks: Record<string, unknown>[] } {
+  if (isDeliverySlackMessage(message)) return formatDeliverySlackMessage(message, environment)
+
   const timestamp = new Date().toISOString()
 
   if (!hasEventShape(message)) {
     return {
-      text: `[${environment}] MET Ride Booking Update`,
+      text: `[${environment}] Drivis Booking Update`,
       blocks: [
         {
           type: 'section',
           text: {
             type: 'mrkdwn',
-            text: `*MET Ride Booking Update*`,
+            text: `*Drivis Booking Update*`,
           },
         },
         {

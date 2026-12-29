@@ -21,7 +21,7 @@ export default class SlackApplicationLoggerProvider implements ApplicationLogger
           type: 'section',
           text: {
             type: 'mrkdwn',
-            text: `*🚨 [${this.environment}] MET Ride Error Alert*`,
+            text: `*🚨 [${this.environment}] Drivis Error Alert*`,
           },
         },
         {
@@ -60,7 +60,7 @@ export default class SlackApplicationLoggerProvider implements ApplicationLogger
       }
 
       const payload = {
-        text: `🚨 [${this.environment}] MET Ride Error Alert`,
+        text: `🚨 [${this.environment}] Drivis Error Alert`,
         blocks: messageBlocks,
       }
 
@@ -82,13 +82,13 @@ export default class SlackApplicationLoggerProvider implements ApplicationLogger
       const timestamp: string = new Date().toISOString()
 
       const payload = {
-        text: `🚨 [${this.environment}] MET Ride Error Alert`,
+        text: `🚨 [${this.environment}] Drivis Error Alert`,
         blocks: [
           {
             type: 'section',
             text: {
               type: 'mrkdwn',
-              text: `*🚨 [${this.environment}] MET Ride Payload Log*`,
+              text: `*🚨 [${this.environment}] Drivis Payload Log*`,
             },
           },
           {

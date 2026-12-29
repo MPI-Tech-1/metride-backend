@@ -37,6 +37,10 @@ interface Message {
 }
 
 const CUSTOMER_MESSAGES: Partial<Record<DeliveryNotificationEvent, Message>> = {
+  'assigned': {
+    title: 'Rider assigned',
+    body: 'We found a rider for your package and are waiting for them to accept.',
+  },
   'accepted': { title: 'Rider found', body: 'A rider is on the way to pick up your package.' },
   'at-pickup': { title: 'Your rider has arrived', body: 'Please hand over your package.' },
   'picked-up': {

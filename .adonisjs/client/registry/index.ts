@@ -642,6 +642,12 @@ const routes = {
     tokens: [{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/card","type":0,"val":"api","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/card","type":0,"val":"v1","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/card","type":0,"val":"customer","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/card","type":0,"val":"bookings","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/card","type":1,"val":"bookingIdentifier","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/card","type":0,"val":"checkout","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/card","type":0,"val":"card","end":""}],
     types: placeholder as Registry['customer.bookings.checkout_booking_with_card']['types'],
   },
+  'customer.bookings.check_booking_payment': {
+    methods: ["POST"],
+    pattern: '/api/v1/customer/bookings/:bookingIdentifier/checkout/check',
+    tokens: [{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/check","type":0,"val":"api","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/check","type":0,"val":"v1","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/check","type":0,"val":"customer","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/check","type":0,"val":"bookings","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/check","type":1,"val":"bookingIdentifier","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/check","type":0,"val":"checkout","end":""},{"old":"/api/v1/customer/bookings/:bookingIdentifier/checkout/check","type":0,"val":"check","end":""}],
+    types: placeholder as Registry['customer.bookings.check_booking_payment']['types'],
+  },
   'customer.bookings.apply_booking_promotion': {
     methods: ["POST"],
     pattern: '/api/v1/customer/bookings/:bookingIdentifier/promotion',
@@ -708,6 +714,12 @@ const routes = {
     tokens: [{"old":"/api/v1/customer/profile","type":0,"val":"api","end":""},{"old":"/api/v1/customer/profile","type":0,"val":"v1","end":""},{"old":"/api/v1/customer/profile","type":0,"val":"customer","end":""},{"old":"/api/v1/customer/profile","type":0,"val":"profile","end":""}],
     types: placeholder as Registry['customer.profile.get_profile']['types'],
   },
+  'customer.profile.update_push_token': {
+    methods: ["PUT"],
+    pattern: '/api/v1/customer/profile/push-token',
+    tokens: [{"old":"/api/v1/customer/profile/push-token","type":0,"val":"api","end":""},{"old":"/api/v1/customer/profile/push-token","type":0,"val":"v1","end":""},{"old":"/api/v1/customer/profile/push-token","type":0,"val":"customer","end":""},{"old":"/api/v1/customer/profile/push-token","type":0,"val":"profile","end":""},{"old":"/api/v1/customer/profile/push-token","type":0,"val":"push-token","end":""}],
+    types: placeholder as Registry['customer.profile.update_push_token']['types'],
+  },
   'customer.profile.update_profile': {
     methods: ["PATCH"],
     pattern: '/api/v1/customer/profile',
@@ -755,6 +767,12 @@ const routes = {
     pattern: '/api/v1/customer/deliveries/:identifier/checkout',
     tokens: [{"old":"/api/v1/customer/deliveries/:identifier/checkout","type":0,"val":"api","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout","type":0,"val":"v1","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout","type":0,"val":"customer","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout","type":0,"val":"deliveries","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout","type":1,"val":"identifier","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout","type":0,"val":"checkout","end":""}],
     types: placeholder as Registry['customer.deliveries.deliveries.checkout']['types'],
+  },
+  'customer.deliveries.deliveries.check_payment': {
+    methods: ["POST"],
+    pattern: '/api/v1/customer/deliveries/:identifier/checkout/check',
+    tokens: [{"old":"/api/v1/customer/deliveries/:identifier/checkout/check","type":0,"val":"api","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout/check","type":0,"val":"v1","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout/check","type":0,"val":"customer","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout/check","type":0,"val":"deliveries","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout/check","type":1,"val":"identifier","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout/check","type":0,"val":"checkout","end":""},{"old":"/api/v1/customer/deliveries/:identifier/checkout/check","type":0,"val":"check","end":""}],
+    types: placeholder as Registry['customer.deliveries.deliveries.check_payment']['types'],
   },
   'customer.deliveries.deliveries.cancel': {
     methods: ["POST"],

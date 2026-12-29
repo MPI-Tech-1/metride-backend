@@ -3,6 +3,7 @@ import { test } from '@japa/runner'
 import type { ApiClient } from '@japa/api-client'
 import router from '@adonisjs/core/services/router'
 import testUtils from '@adonisjs/core/services/test_utils'
+import HttpClient from '#infrastructure_providers/internals/http_client'
 import PaystackPaymentProvider from '#infrastructure_providers/externals/card_payment/paystack_card_payment_provider'
 import type Admin from '#models/admin'
 import type Customer from '#models/customer'
@@ -652,5 +653,124 @@ test.group('Deliveries', (group) => {
     )
     response.assertStatus(409)
     assert.equal(response.body().message, 'This cannot be done while the delivery is searching.')
+  })
+
+  test('the customer is told when staff assign a rider', async ({ client, assert }) => {
+    const [customer, driver, admin] = [
+      await createCustomer(),
+      await createDriver(),
+      await createAdmin(),
+    ]
+    const delivery = await requestDelivery(client, customer)
+    const response = await api(client).admin(
+      admin,
+      'patch',
+      `${ADMIN}/${delivery.identifier}/assign-driver`,
+      { driverIdentifier: driver.identifier }
+    )
+    response.assertStatus(200)
+    const told = await CustomerNotification.query()
+      .where('customer_id', customer.id)
+      .where('notification_type', 'deliveries:assigned')
+    assert.lengthOf(told, 1)
+  })
+
+  test('the team is told on Slack once per parcel, and again when a card is paid', async ({
+    client,
+    assert,
+    cleanup,
+  }) => {
+    const post = HttpClient.post
+    cleanup(() => {
+      HttpClient.post = post
+    })
+    const messages: { text: string; blocks: object[] }[] = []
+    HttpClient.post = (async ({ dataPayload }) => {
+      messages.push(dataPayload as (typeof messages)[number])
+      return { statusCode: 200, apiResponse: 'ok' }
+    }) as typeof HttpClient.post
+
+    const customer = await createCustomer()
+    const { quoteToken } = await quote(client, customer)
+    const body = requestBody(quoteToken, {
+      pickupAddress: '<!channel> Monday Market',
+      note: 'Call 08000000003',
+    })
+    for (const status of [201, 200]) {
+      const response = await client
+        .post(CUSTOMER as never)
+        .withGuard('customer')
+        .loginAs(customer as never)
+        .header('Idempotency-Key', 'one-parcel')
+        .json(body as never)
+      response.assertStatus(status)
+    }
+    const cash = await Delivery.query().firstOrFail()
+    assert.lengthOf(messages, 1)
+    assert.include(messages[0].text, `New Parcel - ${cash.identifier}`)
+    const sent = JSON.stringify(messages[0].blocks)
+    for (const expected of ['University of Maiduguri', '₦2,000.00', 'cash, pending', 'Amina']) {
+      assert.include(sent, expected)
+    }
+    for (const secret of ['08000000003', 'Fatima', 'deliveryCode', '<!channel>']) {
+      assert.notInclude(sent, secret)
+    }
+
+    const card = await requestDelivery(client, customer, { paymentMethod: 'card' })
+    assert.include(JSON.stringify(messages[1].blocks), 'awaiting-payment')
+    const row = await Delivery.findByOrFail({ identifier: card.identifier })
+    await DeliveryPayment.query()
+      .where('delivery_id', row.id)
+      .update({ payment_provider_reference: 'ref-slack' })
+    await DeliveryService.confirmCardPayment('ref-slack', TOTAL)
+    await DeliveryService.confirmCardPayment('ref-slack', TOTAL)
+    assert.lengthOf(messages, 3)
+    assert.include(messages[2].text, `Parcel Paid - ${card.identifier}`)
+
+    HttpClient.post = async () => {
+      throw new Error('Slack is down')
+    }
+    await requestDelivery(client, customer)
+  })
+
+  test('the app can ask for a payment check, for its own delivery only', async ({
+    client,
+    assert,
+    cleanup,
+  }) => {
+    const verify = PaystackPaymentProvider.prototype.verifyTransaction
+    cleanup(() => {
+      PaystackPaymentProvider.prototype.verifyTransaction = verify
+    })
+    let status = 'pending'
+    PaystackPaymentProvider.prototype.verifyTransaction = async () =>
+      ({
+        transactionStatus: status,
+        transactionVerificationInformation: { amount: TOTAL },
+      }) as Awaited<ReturnType<typeof verify>>
+
+    const as = api(client)
+    const [customer, stranger] = [await createCustomer(), await createCustomer()]
+    const delivery = await requestDelivery(client, customer, { paymentMethod: 'card' })
+    const row = await Delivery.findByOrFail({ identifier: delivery.identifier })
+    await DeliveryPayment.query()
+      .where('delivery_id', row.id)
+      .update({ payment_provider_reference: 'ref-check' })
+    const url = `${CUSTOMER}/${delivery.identifier}/checkout/check`
+
+    const unpaid = await as.customer(customer, 'post', url)
+    unpaid.assertStatus(200)
+    await row.refresh()
+    assert.equal(row.status, 'awaiting-payment')
+
+    status = 'success'
+    const denied = await as.customer(stranger, 'post', url)
+    denied.assertStatus(404)
+    await row.refresh()
+    assert.equal(row.status, 'awaiting-payment')
+
+    await as.customer(customer, 'post', url)
+    await row.refresh()
+    assert.equal(row.status, 'searching')
   })
 })

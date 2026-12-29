@@ -1,3 +1,4 @@
+import app from '@adonisjs/core/services/app'
 import cardPaymentConfig from '#config/card_payment_config'
 import HttpClient from '#infrastructure_providers/internals/http_client'
 import type CardPaymentInterface from '#infrastructure_providers/type_checkings/card_payment/card_payment_interface'
@@ -6,6 +7,11 @@ import type InitiateTransactionOutputOptions from '#infrastructure_providers/typ
 import type VerifyTransactionOutputOptions from '#infrastructure_providers/type_checkings/card_payment/verify_transaction_output_options'
 import { DateTime } from 'luxon'
 import logApplicationError from '#common/helper_functions/log_application_error'
+
+/** Paystack refuses the made-up `.test` addresses of locally seeded customers. */
+function acceptedEmail(emailAddress: string): string {
+  return app.inDev && emailAddress.endsWith('.test') ? 'customer@example.com' : emailAddress
+}
 
 export default class PaystackPaymentProvider implements CardPaymentInterface {
   private secretKey: string = cardPaymentConfig.paystack.secretKey
@@ -30,7 +36,7 @@ export default class PaystackPaymentProvider implements CardPaymentInterface {
         endpointUrl: this.initiateTransactionEndpoint,
         dataPayload: {
           amount,
-          email: emailAddress,
+          email: acceptedEmail(emailAddress),
           channels: paymentChannel,
           callback_url: redirectTransactionRedirectUrl,
 
@@ -113,7 +119,8 @@ export default class PaystackPaymentProvider implements CardPaymentInterface {
 
       const transactionStatus = httpClientResponse.apiResponse.data.status
 
-      if (transactionStatus === 'abandoned') {
+      // Paystack also reports ongoing, pending, processing, queued and reversed: not paid.
+      if (transactionStatus !== 'success' && transactionStatus !== 'failed') {
         return {
           transactionStatus: 'pending',
           infrastructureResults: httpClientResponse.apiResponse.data,
@@ -153,11 +160,8 @@ export default class PaystackPaymentProvider implements CardPaymentInterface {
     } catch (verifyTransactionError) {
       console.log('PaystackPaymentProvider.verifyTransactionError -> ', verifyTransactionError)
       await logApplicationError(verifyTransactionError)
-      return {
-        transactionStatus: 'failed',
-        infrastructureResults: null,
-        transactionVerificationInformation: null,
-      }
+      // Not knowing is not a failed payment. Throwing lets the job try again.
+      throw verifyTransactionError
     }
   }
 }

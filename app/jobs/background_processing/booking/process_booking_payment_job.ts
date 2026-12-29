@@ -9,6 +9,8 @@ import { Job } from '@adonisjs/queue'
 import type { JobOptions } from '@adonisjs/queue/types'
 import PromotionRedemption from '#models/promotion_redemption'
 import { DateTime } from 'luxon'
+import toSqlDateTime from '#common/helper_functions/to_sql_date_time'
+import BookingPayment from '#models/booking_payment'
 import DeliveryPayment from '#models/delivery_payment'
 import DeliveryService from '#services/delivery/delivery_service'
 
@@ -46,7 +48,6 @@ export default class ProcessBookingPaymentJob extends Job<ProcessBookingPaymentJ
       await cardPaymentProvider.verifyTransaction(paymentProviderReference)
 
     if (transactionStatus === 'success') {
-      const previousPaymentStatus = bookingPayment.paymentStatus
       const verifiedAmount = transactionVerificationInformation?.amount
       const expectedAmount =
         bookingPayment.amountDue ??
@@ -57,16 +58,9 @@ export default class ProcessBookingPaymentJob extends Job<ProcessBookingPaymentJ
         )
       }
 
-      await BookingPaymentActions.updateBookingPaymentRecord({
-        identifierOptions: {
-          identifierType: 'id',
-          identifier: bookingPayment.id,
-        },
-        updatePayload: {
-          amountPaid: verifiedAmount,
-          paymentStatus: 'completed',
-        },
-        dbTransactionOptions: { useTransaction: false },
+      const isNewlyPaid = await this.recordOutcome(bookingPayment.id, {
+        payment_status: 'completed',
+        amount_paid: verifiedAmount,
       })
 
       const redemption = await PromotionRedemption.query()
@@ -79,6 +73,9 @@ export default class ProcessBookingPaymentJob extends Job<ProcessBookingPaymentJ
         await redemption.save()
       }
 
+      // The webhook and the app can both report one payment. Only tell people once.
+      if (!isNewlyPaid) return
+
       // pay-on-arrival rides already notified the driver at creation, so only the
       // pay-now flow uses payment success as the trigger for driver assignment.
       if (
@@ -90,25 +87,23 @@ export default class ProcessBookingPaymentJob extends Job<ProcessBookingPaymentJ
         })
       }
 
-      if (previousPaymentStatus !== 'completed') {
-        const booking = await BookingActions.getBooking({
-          identifierType: 'id',
-          identifier: bookingPayment.bookingId,
-        })
+      const booking = await BookingActions.getBooking({
+        identifierType: 'id',
+        identifier: bookingPayment.bookingId,
+      })
 
-        if (booking) {
-          await logBookingUpdatePayload(
-            createBookingSlackEventPayload({
-              eventType: 'payment_completed',
-              booking,
-              summary: `Payment has been completed for booking ${booking.identifier}.`,
-              metadata: {
-                paymentProviderReference,
-                verifiedStatus: transactionStatus,
-              },
-            })
-          )
-        }
+      if (booking) {
+        await logBookingUpdatePayload(
+          createBookingSlackEventPayload({
+            eventType: 'payment_completed',
+            booking,
+            summary: `Payment has been completed for booking ${booking.identifier}.`,
+            metadata: {
+              paymentProviderReference,
+              verifiedStatus: transactionStatus,
+            },
+          })
+        )
       }
 
       await NotificationDispatchClient.sendBookingPaymentSuccessNotificationJob({
@@ -119,18 +114,8 @@ export default class ProcessBookingPaymentJob extends Job<ProcessBookingPaymentJ
     }
 
     if (transactionStatus === 'failed') {
-      await BookingPaymentActions.updateBookingPaymentRecord({
-        identifierOptions: {
-          identifierType: 'id',
-          identifier: bookingPayment.id,
-        },
-        updatePayload: {
-          paymentStatus: 'failed',
-        },
-        dbTransactionOptions: {
-          useTransaction: false,
-        },
-      })
+      const isRecorded = await this.recordOutcome(bookingPayment.id, { payment_status: 'failed' })
+      if (!isRecorded) return
 
       const redemption = await PromotionRedemption.query()
         .where('booking_id', bookingPayment.bookingId)
@@ -149,18 +134,19 @@ export default class ProcessBookingPaymentJob extends Job<ProcessBookingPaymentJ
       return
     }
 
-    await BookingPaymentActions.updateBookingPaymentRecord({
-      identifierOptions: {
-        identifierType: 'id',
-        identifier: bookingPayment.id,
-      },
-      updatePayload: {
-        paymentStatus: 'pending',
-      },
-      dbTransactionOptions: {
-        useTransaction: false,
-      },
-    })
+    await this.recordOutcome(bookingPayment.id, { payment_status: 'pending' })
+  }
+
+  /** A completed payment is never changed again. Returns false if it already was. */
+  private async recordOutcome(
+    bookingPaymentId: number,
+    changes: { payment_status: BookingPayment['paymentStatus']; amount_paid?: number }
+  ): Promise<boolean> {
+    const result: unknown = await BookingPayment.query()
+      .where('id', bookingPaymentId)
+      .whereNot('payment_status', 'completed')
+      .update({ ...changes, updated_at: toSqlDateTime(DateTime.now()) })
+    return Number(Array.isArray(result) ? result[0] : result) > 0
   }
 
   /** Paystack sends every charge to one webhook. Returns false if this is not a delivery. */
