@@ -65,9 +65,17 @@ export function availableDriversQuery(options: {
   return query
 }
 
+/** Makes rides and deliveries for one driver wait for each other until `trx` ends. */
+export async function lockDriver(trx: QueryClientContract, driverId: number): Promise<void> {
+  await Driver.query({ client: trx }).where('id', driverId).forUpdate().first()
+}
+
 /** True while the driver holds a delivery, so rides should not be offered to them. */
-export async function hasActiveDelivery(driverId: number): Promise<boolean> {
-  const row = await db
+export async function hasActiveDelivery(
+  driverId: number,
+  client: QueryClientContract = db.connection()
+): Promise<boolean> {
+  const row = await client
     .from('deliveries')
     .where('assigned_driver_id', driverId)
     .whereNull('deleted_at')

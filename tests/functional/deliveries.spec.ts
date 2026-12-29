@@ -606,4 +606,51 @@ test.group('Deliveries', (group) => {
     })
     assert.equal(booking.status(), 409, booking.text())
   })
+
+  test('a driver cannot accept a ride and a delivery at the same moment', async ({
+    client,
+    assert,
+  }) => {
+    const as = api(client)
+    const [customer, driver] = [await createCustomer(), await createDriver()]
+    const booking = await as.customer(customer, 'post', '/api/v1/customer/bookings/instant', {
+      driverIdentifier: driver.identifier,
+      departureLocationName: 'A',
+      departureLocationGpsCoordinates: '11.8333,13.15',
+      departureLocationType: 'home',
+      destinationLocationName: 'B',
+      destinationLocationGpsCoordinates: '11.8464,13.1603',
+      destinationLocationType: 'work',
+      dateOfRide: '2030-01-01',
+      paymentTiming: 'pay_on_arrival',
+    })
+    assert.equal(booking.status(), 201, booking.text())
+    const delivery = await requestDelivery(client, customer)
+
+    const responses = await Promise.all([
+      as.driver(
+        driver,
+        'patch',
+        `/api/v1/driver/bookings/${booking.body().results.identifier}/accept`
+      ),
+      as.driver(driver, 'post', `${DRIVER}/${delivery.identifier}/accept`),
+    ])
+    assert.deepEqual(responses.map((response) => response.status()).sort(), [200, 409])
+  })
+
+  test('staff cannot fail a delivery that has no driver', async ({ client, assert }) => {
+    const [customer, admin] = [await createCustomer(), await createAdmin()]
+    const delivery = await requestDelivery(client, customer)
+    const response = await api(client).admin(
+      admin,
+      'post',
+      `${ADMIN}/${delivery.identifier}/fail`,
+      {
+        reason: 'Recipient unreachable',
+        refundCustomer: false,
+      }
+    )
+    response.assertStatus(409)
+    assert.equal(response.body().message, 'This cannot be done while the delivery is searching.')
+  })
 })

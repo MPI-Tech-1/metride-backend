@@ -16,7 +16,7 @@ Implements [design.md](design.md). Each phase leaves all apps working. Branch `f
 - [x] 2.6 Push notifications for assignment, pickup, delivery and cancellation
 - [x] 2.7 API tests, and seed rates and a bike rider in the local seeder
 - [x] 2.8 Update the Postman collection
-- [ ] 2.9 Run the migrations and API tests against MySQL, which production uses
+- [x] 2.9 Run the migrations and API tests against MySQL, which production uses
 
 ## Phase 3: Customer app
 - [x] 3.1 Data and domain layers, dependency setup
@@ -35,5 +35,5 @@ Implements [design.md](design.md). Each phase leaves all apps working. Branch `f
 - [x] 5.1 Backend: tests and typecheck pass; no new lint problems
 - [x] 5.2 Customer app: `flutter analyze` has no new issues, and no mock values remain
 - [x] 5.3 Dashboard: typecheck and build pass
-- [ ] 5.4 Full journey for cash and card, locally
-- [ ] 5.5 Existing ride journey still works (R9)
+- [x] 5.4 Full journey for cash and card, locally
+- [x] 5.5 Existing ride journey still works (R9)

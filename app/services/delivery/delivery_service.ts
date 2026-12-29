@@ -22,7 +22,7 @@ import DriverWallet from '#models/driver_wallet'
 import DriverWalletTransaction from '#models/driver_wallet_transaction'
 import DeliveryError from '#services/delivery/delivery_error'
 import DeliveryPricingService from '#services/delivery/delivery_pricing_service'
-import { availableDriversQuery } from '#services/delivery/driver_availability'
+import { availableDriversQuery, lockDriver } from '#services/delivery/driver_availability'
 import {
   CANCELLABLE_STATUSES,
   CARRYING_STATUSES,
@@ -399,7 +399,7 @@ export default class DeliveryService {
     delivery: Delivery,
     driverId: number
   ): Promise<number> {
-    await Driver.query({ client: trx }).where('id', driverId).forUpdate().first()
+    await lockDriver(trx, driverId)
 
     const isAvailable = await availableDriversQuery({
       client: trx,
@@ -532,6 +532,8 @@ export default class DeliveryService {
     reason: string | null = null,
     isRefunded = false
   ): Promise<Delivery> {
+    if (!from.includes(delivery.status)) throw this.wrongStatus(delivery)
+
     await db.transaction(async (trx) => {
       const setting = await DriverSetting.query({ client: trx })
         .where('driver_id', delivery.assignedDriverId!)
@@ -631,12 +633,17 @@ export default class DeliveryService {
       await query.update({ ...changes, status: to, updated_at: this.now() })
     )
     if (changed === 0) {
-      throw DeliveryError.conflict(
-        options.conflictMessage ??
-          `This cannot be done while the delivery is ${delivery.status.replace(/-/g, ' ')}.`
-      )
+      throw options.conflictMessage
+        ? DeliveryError.conflict(options.conflictMessage)
+        : this.wrongStatus(delivery)
     }
     await this.recordEvent(trx, delivery.id, eventType, actor, reason)
+  }
+
+  private static wrongStatus(delivery: Delivery) {
+    return DeliveryError.conflict(
+      `This cannot be done while the delivery is ${delivery.status.replace(/-/g, ' ')}.`
+    )
   }
 
   /** Paid money becomes owed back to the customer; an unpaid bill is dropped. */
