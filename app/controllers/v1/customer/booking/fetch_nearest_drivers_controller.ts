@@ -7,8 +7,18 @@ import db from '@adonisjs/lucid/services/db'
 import calculateMultipleDistances from '#common/helper_functions/calculate_multiple_distances'
 import app from '@adonisjs/core/services/app'
 import env from '#start/env'
+import type { DatabaseQueryBuilderContract } from '@adonisjs/lucid/types/querybuilder'
+import { DRIVER_BUSY_STATUSES } from '#services/delivery/delivery_rules'
 
 const MAX_NEAREST_DRIVERS = 5
+
+function driverIsOnADelivery(query: DatabaseQueryBuilderContract) {
+  query
+    .from('deliveries')
+    .whereColumn('deliveries.assigned_driver_id', 'd.id')
+    .whereNull('deliveries.deleted_at')
+    .whereIn('deliveries.status', DRIVER_BUSY_STATUSES)
+}
 
 function calculateHaversineDistanceInMeters(
   from: { latitude: number; longitude: number },
@@ -42,6 +52,8 @@ export default class FetchNearestDriversController {
           .leftJoin('vehicle_models as vmo', 'vmo.id', 'dv.vehicle_model_id')
           .where('d.is_driver_active_for_trip', 1)
           .where('d.status', 'approved')
+          .where('rt.is_available_for_rides', true)
+          .whereNotExists(driverIsOnADelivery)
           .whereNull('d.deleted_at')
           .whereNull('dv.deleted_at')
           .select(
@@ -152,6 +164,8 @@ export default class FetchNearestDriversController {
         )
         .where('d.is_driver_active_for_trip', 1)
         .where('d.status', 'approved')
+        .where('rt.is_available_for_rides', true)
+        .whereNotExists(driverIsOnADelivery)
         .whereNull('d.deleted_at')
         .select(
           'd.identifier',

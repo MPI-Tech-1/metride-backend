@@ -12,6 +12,22 @@
 
 process.env.NODE_ENV = 'test'
 
+/**
+ * AdonisJS does not load ".env.local" in tests, so without these lines the tests would
+ * use the remote database, Paystack and Slack settings in ".env".
+ */
+Object.assign(process.env, {
+  DB_CONNECTION: 'sqlite',
+  DB_HOST: '127.0.0.1',
+  QUEUE_DRIVER: 'sync',
+  CURRENT_GEOLOCATION_PROVIDER: 'mock',
+  PAYSTACK_CARD_PAYMENT_PROVIDER_SECRET_KEY: 'test-secret',
+  PAYSTACK_CARD_PAYMENT_PROVIDER_INTITIATE_TRANSACTION_ENDPOINT: 'http://127.0.0.1:9/initiate',
+  PAYSTACK_CARD_PAYMENT_PROVIDER_VERIFY_TRANSACTION_ENDPOINT: 'http://127.0.0.1:9/verify',
+  APPLICATION_LOGGER_SLACK_WEBHOOK_URL: 'http://127.0.0.1:9/slack',
+  BOOKING_UPDATE_LOGGER_SLACK_WEBHOOK_URL: 'http://127.0.0.1:9/slack',
+})
+
 import 'reflect-metadata'
 import { Ignitor, prettyPrintError } from '@adonisjs/core'
 import { configure, processCLIArgs, run } from '@japa/runner'

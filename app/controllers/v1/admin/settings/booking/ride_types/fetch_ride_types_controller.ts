@@ -20,6 +20,8 @@ export default class FetchRideTypesController {
         basePrice: rideType.basePrice,
         minimumPrice: rideType.minimumPrice,
         isActive: rideType.isActive,
+        deliveryVehicleType: rideType.deliveryVehicleType,
+        isAvailableForRides: rideType.isAvailableForRides,
       }))
 
       return response.status(HttpStatusCodesEnum.OK).send({

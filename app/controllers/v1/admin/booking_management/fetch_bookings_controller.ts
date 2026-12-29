@@ -17,6 +17,8 @@ export default class FetchBookingsController {
       assignedDriverIdentifier,
       typeOfBooking,
       isRecurringBooking,
+      status,
+      needsDriver,
     } = await request.validateUsing(ListBookingsRequestValidator)
 
     const customer = await CustomerActions.getCustomer({
@@ -36,6 +38,8 @@ export default class FetchBookingsController {
           assignedDriverId: assignedDriver?.id,
           typeOfBooking,
           isRecurringBooking,
+          status,
+          needsDriver,
         },
         paginationPayload: {
           page,

@@ -8,6 +8,10 @@ const listBookingsRequestSchema = vine.object({
   assignedDriverIdentifier: vine.string().trim().escape().optional(),
   typeOfBooking: vine.enum(['instant', 'shuttle']).optional(),
   isRecurringBooking: vine.boolean().optional(),
+  status: vine
+    .enum(['created', 'assigned-a-driver', 'accepted', 'completed', 'cancelled', 'rejected'])
+    .optional(),
+  needsDriver: vine.boolean().optional(),
 })
 
 const messages = {}

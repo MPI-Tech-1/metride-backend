@@ -4,7 +4,9 @@ import DriverBookingAssignmentActions from '#model_management/actions/driver_boo
 import HttpStatusCodesEnum from '#common/enums/http_status_codes_enum'
 import { ERROR, SOMETHING_WENT_WRONG, SUCCESS } from '#common/messages/system_messages'
 import NotificationDispatchClient from '#infrastructure_providers/internals/notification_dispatch_client'
+import db from '@adonisjs/lucid/services/db'
 import logApplicationError from '#common/helper_functions/log_application_error'
+import { hasActiveDelivery, lockDriver } from '#services/delivery/driver_availability'
 
 export default class AcceptBookingController {
   async handle({ auth, request, response }: HttpContext) {
@@ -42,23 +44,35 @@ export default class AcceptBookingController {
         })
       }
 
-      await BookingActions.updateBookingRecord({
-        identifierOptions: {
-          identifierType: 'identifier',
-          identifier,
-        },
-        updatePayload: {
-          status: 'accepted',
-        },
-        dbTransactionOptions: { useTransaction: false },
+      const isAccepted = await db.transaction(async (trx) => {
+        await lockDriver(trx, loggedInDriver.id)
+        if (
+          booking.typeOfBooking === 'instant' &&
+          (await hasActiveDelivery(loggedInDriver.id, trx))
+        ) {
+          return false
+        }
+
+        booking.useTransaction(trx)
+        booking.status = 'accepted'
+        await booking.save()
+
+        await DriverBookingAssignmentActions.recordDriverBookingAssignmentResponse({
+          bookingId: booking.id,
+          driverId: loggedInDriver.id,
+          response: 'accepted',
+          dbTransactionOptions: { useTransaction: true, dbTransaction: trx },
+        })
+        return true
       })
 
-      await DriverBookingAssignmentActions.recordDriverBookingAssignmentResponse({
-        bookingId: booking.id,
-        driverId: loggedInDriver.id,
-        response: 'accepted',
-        dbTransactionOptions: { useTransaction: false },
-      })
+      if (!isAccepted) {
+        return response.status(HttpStatusCodesEnum.CONFLICT).send({
+          status: ERROR,
+          status_code: HttpStatusCodesEnum.CONFLICT,
+          message: 'Finish your current delivery before accepting a ride.',
+        })
+      }
 
       await NotificationDispatchClient.sendBookingDriverAcceptedNotificationJob({
         bookingId: booking.id,

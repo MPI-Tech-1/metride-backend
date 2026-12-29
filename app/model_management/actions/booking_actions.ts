@@ -1,3 +1,4 @@
+import type { ModelQueryBuilderContract } from '@adonisjs/lucid/types/model'
 import type CreateBookingRecordOptions from '#model_management/type_checking/booking/create_booking_record_options'
 import type ListBookingRecordsOptions from '#model_management/type_checking/booking/list_booking_records_options'
 import type UpdateBookingRecordOptions from '#model_management/type_checking/booking/update_booking_record_options'
@@ -96,10 +97,13 @@ export default class BookingActions {
     if (filterRecordOptionsPayload?.searchQuery) {
       const searchValue = `${filterRecordOptionsPayload.searchQuery}%`
 
-      bookingQuery
-        .whereILike('identifier', searchValue)
-        .orWhereILike('departure_location_name', searchValue)
-        .orWhereILike('destination_location_name', searchValue)
+      // Grouped, so the search narrows the other filters instead of bypassing them.
+      bookingQuery.where((search) => {
+        search
+          .whereILike('identifier', searchValue)
+          .orWhereILike('departure_location_name', searchValue)
+          .orWhereILike('destination_location_name', searchValue)
+      })
     }
 
     if (filterRecordOptionsPayload?.rideTypeId) {
@@ -112,6 +116,10 @@ export default class BookingActions {
 
     if (filterRecordOptionsPayload?.status) {
       bookingQuery.where('status', filterRecordOptionsPayload.status)
+    }
+
+    if (filterRecordOptionsPayload?.needsDriver) {
+      this.whereNeedsDriver(bookingQuery)
     }
 
     if (filterRecordOptionsPayload?.customerId) {
@@ -137,6 +145,26 @@ export default class BookingActions {
     return {
       bookingPayload: bookings,
     }
+  }
+
+  /**
+   * Bookings staff can give a driver now: paid shuttles that never had one, or whose
+   * driver declined. Matches the checks in the assign-driver controller.
+   */
+  private static whereNeedsDriver(query: ModelQueryBuilderContract<typeof Booking>) {
+    return query
+      .where('type_of_booking', 'shuttle')
+      .whereIn('status', ['created', 'rejected'])
+      .whereHas('bookingPayment', (payment) => payment.where('payment_status', 'completed'))
+  }
+
+  public static async countBookingsNeedingDriver(): Promise<number> {
+    const row = await this.whereNeedsDriver(Booking.query())
+      .whereNull('deleted_at')
+      .count('* as total')
+      .pojo<{ total: number | string }>()
+      .first()
+    return Number(row?.total ?? 0)
   }
 
   public static async listBookingsWithUncreditedDriverEarnings(): Promise<{

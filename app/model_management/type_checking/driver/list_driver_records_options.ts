@@ -3,6 +3,8 @@ import type ListRecordsGeneric from '#common/type_checkings/model_management/lis
 type ListDriverRecordsOptionsFilterOptions = {
   searchQuery?: string
 
+  status?: 'pending' | 'approved' | 'rejected'
+
   isDriverActiveForTrip?: boolean
 }
 

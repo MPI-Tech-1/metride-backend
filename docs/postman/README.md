@@ -77,3 +77,17 @@ Import `Metride_Driver_Online_Rewards.postman_collection.json` and use the same 
   this release must go offline and online once to start being tracked.
 - A driver is paid at most once per day (unique per driver and date), so re-running the job is safe.
 - Reward settings are `admin`-role only. Listing payouts is open to `admin` and `operations`.
+
+# Deliveries Postman guide
+
+Import `Metride_Deliveries.postman_collection.json` and use the same environment, adding
+`customerEmail`, `customerPassword`, `driverEmail` and `driverPassword` if they are missing.
+
+1. Log in with all three accounts, then set a rate for each vehicle. Nothing can be requested before that.
+2. Run **Get Quote** and **Request Delivery**. They store the quote, delivery identifier and code.
+3. Take the delivery as the driver with **Accept**, or use **Assign Driver** as an admin first.
+4. Move it forward with the driver requests and finish with **Complete with Code**.
+
+- The driver must be approved, online, free, and have a vehicle whose ride type has a `deliveryVehicleType`.
+- Cash deliveries deduct the platform's share from the driver's wallet, which can go below zero.
+- Production needs the queue worker for notifications and card payment confirmation.

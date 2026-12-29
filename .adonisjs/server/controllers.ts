@@ -30,6 +30,11 @@ export const controllers = {
         FetchDriverMetrics: () => import('#controllers/v1/admin/dashboard/fetch_driver_metrics_controller'),
         FetchPayoutMetrics: () => import('#controllers/v1/admin/dashboard/fetch_payout_metrics_controller'),
         FetchWalletTransactionMetrics: () => import('#controllers/v1/admin/dashboard/fetch_wallet_transaction_metrics_controller'),
+        OperationsDashboard: () => import('#controllers/v1/admin/dashboard/operations_dashboard_controller'),
+      },
+      delivery: {
+        Deliveries: () => import('#controllers/v1/admin/delivery/deliveries_controller'),
+        DeliveryRates: () => import('#controllers/v1/admin/delivery/delivery_rates_controller'),
       },
       driverManagement: {
         ApproveDriver: () => import('#controllers/v1/admin/driver_management/approve_driver_controller'),
@@ -188,6 +193,9 @@ export const controllers = {
         RemoveBookingPromotion: () => import('#controllers/v1/customer/booking/remove_booking_promotion_controller'),
         SubmitBookingReview: () => import('#controllers/v1/customer/booking/submit_booking_review_controller'),
       },
+      delivery: {
+        Deliveries: () => import('#controllers/v1/customer/delivery/deliveries_controller'),
+      },
       notifications: {
         FetchNotifications: () => import('#controllers/v1/customer/notifications/fetch_notifications_controller'),
         MarkNotificationAsRead: () => import('#controllers/v1/customer/notifications/mark_notification_as_read_controller'),
@@ -228,6 +236,9 @@ export const controllers = {
       },
       dashboard: {
         FetchBookingsMetrics: () => import('#controllers/v1/driver/dashboard/fetch_bookings_metrics_controller'),
+      },
+      delivery: {
+        Deliveries: () => import('#controllers/v1/driver/delivery/deliveries_controller'),
       },
       notifications: {
         FetchNotifications: () => import('#controllers/v1/driver/notifications/fetch_notifications_controller'),
