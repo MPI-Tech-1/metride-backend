@@ -17,5 +17,7 @@ export default class MvestOwner extends AbstractModel {
 
   static accessTokens = DbAccessTokensProvider.forModel(MvestOwner, {
     table: 'auth_access_tokens',
+    // Every kind of account shares this table, so a token must say whose it is.
+    type: 'mvest_owner_token',
   })
 }

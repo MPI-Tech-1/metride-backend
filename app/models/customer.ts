@@ -39,5 +39,7 @@ export default class Customer extends AbstractModel {
 
   static accessTokens = DbAccessTokensProvider.forModel(Customer, {
     table: 'auth_access_tokens',
+    // Every kind of account shares this table, so a token must say whose it is.
+    type: 'customer_token',
   })
 }

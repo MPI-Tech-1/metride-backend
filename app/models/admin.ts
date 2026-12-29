@@ -26,5 +26,7 @@ export default class Admin extends AbstractModel {
 
   static accessTokens = DbAccessTokensProvider.forModel(Admin, {
     table: 'auth_access_tokens',
+    // Every kind of account shares this table, so a token must say whose it is.
+    type: 'admin_token',
   })
 }

@@ -15,10 +15,6 @@ const OPEN_BOOKING_STATUSES = ['created', 'assigned-a-driver', 'accepted']
 /**
  * Erases who a person is and closes their account. Rides, parcels and payments stay for the
  * accounts, under the name "Deleted customer" or "Deleted driver".
- *
- * Sign-in stops working because the auth guards cannot find a deleted account. Tokens are not
- * removed by owner id: customers, drivers and admins share one token table without a label for
- * which is which, so that would also sign out someone else with the same id.
  */
 export default class AccountDeletionService {
   static async deleteCustomer(customerId: number, password: string): Promise<void> {
@@ -217,6 +213,11 @@ export default class AccountDeletionService {
     const now = toSqlDateTime(DateTime.now())
     // Another kind of account may use the same email; it can simply ask for a new code.
     await trx.from('otp_tokens').where('email', account.email).delete()
+    await trx
+      .from('auth_access_tokens')
+      .where('type', table === 'customers' ? 'customer_token' : 'driver_token')
+      .where('tokenable_id', account.id)
+      .delete()
     await trx
       .from(table)
       .where('id', account.id)

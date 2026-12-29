@@ -92,6 +92,10 @@ export default class UserActions {
   }
 
   public static async deleteUserAuthenticationToken(userId: number) {
-    await db.from('auth_access_tokens').where('tokenable_id', userId).delete()
+    await db
+      .from('auth_access_tokens')
+      .where('type', 'auth_token')
+      .where('tokenable_id', userId)
+      .delete()
   }
 }

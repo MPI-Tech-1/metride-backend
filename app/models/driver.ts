@@ -79,5 +79,7 @@ export default class Driver extends AbstractModel {
 
   static accessTokens = DbAccessTokensProvider.forModel(Driver, {
     table: 'auth_access_tokens',
+    // Every kind of account shares this table, so a token must say whose it is.
+    type: 'driver_token',
   })
 }

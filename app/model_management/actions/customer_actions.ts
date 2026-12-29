@@ -114,7 +114,11 @@ export default class CustomerActions {
   }
 
   public static async deleteCustomerAuthenticationToken(customerId: number) {
-    await db.from('auth_access_tokens').where('tokenable_id', customerId).delete()
+    await db
+      .from('auth_access_tokens')
+      .where('type', 'customer_token')
+      .where('tokenable_id', customerId)
+      .delete()
   }
 
   public static async getCustomerMetrics(): Promise<{
