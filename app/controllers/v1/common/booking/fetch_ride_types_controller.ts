@@ -5,11 +5,17 @@ import RideTypeActions from '#model_management/actions/ride_type_actions'
 import logApplicationError from '#common/helper_functions/log_application_error'
 
 export default class FetchRideTypesController {
-  async handle({ response }: HttpContext) {
+  async handle({ request, response }: HttpContext) {
     try {
       const { rideTypePayload: rideTypes } = await RideTypeActions.listRideTypes({})
 
-      const mutatedPayload = rideTypes.map((rideType) => {
+      // Drivers registering a vehicle need every type; riders must not be offered bikes.
+      const includesDeliveryOnly = request.input('includeDeliveryOnly') === 'true'
+      const visibleRideTypes = rideTypes.filter(
+        (rideType) => rideType.isAvailableForRides || includesDeliveryOnly
+      )
+
+      const mutatedPayload = visibleRideTypes.map((rideType) => {
         return {
           identifier: rideType.identifier,
           name: rideType.name,

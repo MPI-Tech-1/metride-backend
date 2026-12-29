@@ -1003,6 +1003,162 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/mvest/mark_mvest_earning_paid_controller').default['handle']>>>
     }
   }
+  'admin.deliveries.view.deliveries.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/admins/deliveries'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').adminListDeliveriesValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.deliveries.view.deliveries.metrics': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/admins/deliveries/metrics'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['metrics']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['metrics']>>>
+    }
+  }
+  'admin.deliveries.view.deliveries.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/admins/deliveries/:identifier'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['show']>>>
+    }
+  }
+  'admin.deliveries.manage.deliveries.available_drivers': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/admins/deliveries/:identifier/available-drivers'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['availableDrivers']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['availableDrivers']>>>
+    }
+  }
+  'admin.deliveries.manage.deliveries.assign_driver': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/admins/deliveries/:identifier/assign-driver'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').assignDriverValidator)>>
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').assignDriverValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['assignDriver']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['assignDriver']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.deliveries.manage.deliveries.accept_for_driver': {
+    methods: ["POST"]
+    pattern: '/api/v1/admins/deliveries/:identifier/accept'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['acceptForDriver']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['acceptForDriver']>>>
+    }
+  }
+  'admin.deliveries.manage.deliveries.progress': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/admins/deliveries/:identifier/progress'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').progressValidator)>>
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').progressValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['progress']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['progress']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.deliveries.manage.deliveries.complete': {
+    methods: ["POST"]
+    pattern: '/api/v1/admins/deliveries/:identifier/complete'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').requiredReasonValidator)>>
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').requiredReasonValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['complete']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['complete']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.deliveries.manage.deliveries.fail': {
+    methods: ["POST"]
+    pattern: '/api/v1/admins/deliveries/:identifier/fail'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').failDeliveryValidator)>>
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').failDeliveryValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['fail']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['fail']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.deliveries.manage.deliveries.cancel': {
+    methods: ["POST"]
+    pattern: '/api/v1/admins/deliveries/:identifier/cancel'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').requiredReasonValidator)>>
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').requiredReasonValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['cancel']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['cancel']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.deliveries.mark_refunded': {
+    methods: ["POST"]
+    pattern: '/api/v1/admins/deliveries/:identifier/mark-refunded'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['markRefunded']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/deliveries_controller').default['markRefunded']>>>
+    }
+  }
+  'admin.delivery_rates.delivery_rates.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/admins/settings/delivery-rates'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/delivery_rates_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/delivery_rates_controller').default['index']>>>
+    }
+  }
+  'admin.delivery_rates.delivery_rates.update': {
+    methods: ["PUT"]
+    pattern: '/api/v1/admins/settings/delivery-rates/:vehicleType'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').deliveryRateValidator)>>
+      paramsTuple: [ParamValue]
+      params: { vehicleType: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').deliveryRateValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/delivery_rates_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/admin/delivery/delivery_rates_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'customer.authentication.onboarding': {
     methods: ["POST"]
     pattern: '/api/v1/customers/authentication/onboarding'
@@ -1253,6 +1409,78 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/notifications/mark_notification_as_read_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/notifications/mark_notification_as_read_controller').default['handle']>>>
+    }
+  }
+  'customer.deliveries.deliveries.quote': {
+    methods: ["POST"]
+    pattern: '/api/v1/customer/deliveries/quote'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').quoteValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').quoteValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['quote']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['quote']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'customer.deliveries.deliveries.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/customer/deliveries'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').createDeliveryValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').createDeliveryValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'customer.deliveries.deliveries.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/customer/deliveries'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').listDeliveriesValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'customer.deliveries.deliveries.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/customer/deliveries/:identifier'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['show']>>>
+    }
+  }
+  'customer.deliveries.deliveries.checkout': {
+    methods: ["POST"]
+    pattern: '/api/v1/customer/deliveries/:identifier/checkout'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['checkout']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['checkout']>>>
+    }
+  }
+  'customer.deliveries.deliveries.cancel': {
+    methods: ["POST"]
+    pattern: '/api/v1/customer/deliveries/:identifier/cancel'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').optionalReasonValidator)>>
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').optionalReasonValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['cancel']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/customer/delivery/deliveries_controller').default['cancel']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'driver.authentication.driver_onboarding': {
@@ -1625,6 +1853,90 @@ export interface Registry {
       query: ExtractQueryForGet<InferInput<(typeof import('#validators/v1/driver/online_rewards/list_online_rewards_request_validator').default)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/driver/online_rewards/fetch_online_rewards_controller').default['handle']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/driver/online_rewards/fetch_online_rewards_controller').default['handle']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'driver.deliveries.deliveries.available': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/driver/deliveries/available'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['available']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['available']>>>
+    }
+  }
+  'driver.deliveries.deliveries.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/driver/deliveries'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').listDeliveriesValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'driver.deliveries.deliveries.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/driver/deliveries/:identifier'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['show']>>>
+    }
+  }
+  'driver.deliveries.deliveries.accept': {
+    methods: ["POST"]
+    pattern: '/api/v1/driver/deliveries/:identifier/accept'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['accept']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['accept']>>>
+    }
+  }
+  'driver.deliveries.deliveries.decline': {
+    methods: ["POST"]
+    pattern: '/api/v1/driver/deliveries/:identifier/decline'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').optionalReasonValidator)>>
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').optionalReasonValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['decline']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['decline']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'driver.deliveries.deliveries.progress': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/driver/deliveries/:identifier/progress'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').progressValidator)>>
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').progressValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['progress']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['progress']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'driver.deliveries.deliveries.complete': {
+    methods: ["POST"]
+    pattern: '/api/v1/driver/deliveries/:identifier/complete'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').completeValidator)>>
+      paramsTuple: [ParamValue]
+      params: { identifier: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/v1/delivery/delivery_validators').completeValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['complete']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/v1/driver/delivery/deliveries_controller').default['complete']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'common.location.fetch_cities': {

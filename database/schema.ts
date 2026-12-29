@@ -334,6 +334,193 @@ export class CustomerSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class DeliverySchema extends BaseModel {
+  static $columns = ['assignedDriverId', 'baseAmount', 'cancelledAt', 'closingReason', 'codeAttempts', 'createdAt', 'customerId', 'deletedAt', 'deliveredAt', 'deliveryCode', 'distanceAmount', 'distanceInMeters', 'driverSharePercentage', 'driverVehicleId', 'dropoffAddress', 'dropoffLatitude', 'dropoffLongitude', 'durationInSeconds', 'earningProcessedAt', 'fragileAmount', 'id', 'idempotencyKey', 'identifier', 'isFragile', 'note', 'packageCategory', 'packageSize', 'pickupAddress', 'pickupLatitude', 'pickupLongitude', 'recipientName', 'recipientPhone', 'sizeAmount', 'status', 'totalAmount', 'updatedAt', 'vehicleType'] as const
+  $columns = DeliverySchema.$columns
+  @column()
+  declare assignedDriverId: number | null
+  @column()
+  declare baseAmount: number
+  @column.dateTime()
+  declare cancelledAt: DateTime | null
+  @column()
+  declare closingReason: string | null
+  @column()
+  declare codeAttempts: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare customerId: number
+  @column.dateTime()
+  declare deletedAt: DateTime | null
+  @column.dateTime()
+  declare deliveredAt: DateTime | null
+  @column()
+  declare deliveryCode: string
+  @column()
+  declare distanceAmount: number
+  @column()
+  declare distanceInMeters: number
+  @column()
+  declare driverSharePercentage: number | null
+  @column()
+  declare driverVehicleId: number | null
+  @column()
+  declare dropoffAddress: string
+  @column()
+  declare dropoffLatitude: number
+  @column()
+  declare dropoffLongitude: number
+  @column()
+  declare durationInSeconds: number
+  @column.dateTime()
+  declare earningProcessedAt: DateTime | null
+  @column()
+  declare fragileAmount: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare idempotencyKey: string | null
+  @column()
+  declare identifier: string | null
+  @column()
+  declare isFragile: boolean
+  @column()
+  declare note: string | null
+  @column()
+  declare packageCategory: string
+  @column()
+  declare packageSize: string
+  @column()
+  declare pickupAddress: string
+  @column()
+  declare pickupLatitude: number
+  @column()
+  declare pickupLongitude: number
+  @column()
+  declare recipientName: string
+  @column()
+  declare recipientPhone: string
+  @column()
+  declare sizeAmount: number
+  @column()
+  declare status: string
+  @column()
+  declare totalAmount: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare vehicleType: string
+}
+
+export class DeliveryDeclineSchema extends BaseModel {
+  static $columns = ['createdAt', 'deletedAt', 'deliveryId', 'driverId', 'id', 'identifier', 'updatedAt'] as const
+  $columns = DeliveryDeclineSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column.dateTime()
+  declare deletedAt: DateTime | null
+  @column()
+  declare deliveryId: number
+  @column()
+  declare driverId: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare identifier: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class DeliveryEventSchema extends BaseModel {
+  static $columns = ['actorId', 'actorType', 'createdAt', 'deletedAt', 'deliveryId', 'id', 'identifier', 'reason', 'type', 'updatedAt'] as const
+  $columns = DeliveryEventSchema.$columns
+  @column()
+  declare actorId: number | null
+  @column()
+  declare actorType: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column.dateTime()
+  declare deletedAt: DateTime | null
+  @column()
+  declare deliveryId: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare identifier: string | null
+  @column()
+  declare reason: string | null
+  @column()
+  declare type: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class DeliveryPaymentSchema extends BaseModel {
+  static $columns = ['amountDue', 'amountPaid', 'checkoutUrl', 'createdAt', 'deletedAt', 'deliveryId', 'id', 'identifier', 'method', 'paidAt', 'paymentProviderReference', 'refundedAt', 'refundedByAdminId', 'status', 'updatedAt'] as const
+  $columns = DeliveryPaymentSchema.$columns
+  @column()
+  declare amountDue: number
+  @column()
+  declare amountPaid: number
+  @column()
+  declare checkoutUrl: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column.dateTime()
+  declare deletedAt: DateTime | null
+  @column()
+  declare deliveryId: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare identifier: string | null
+  @column()
+  declare method: string
+  @column.dateTime()
+  declare paidAt: DateTime | null
+  @column()
+  declare paymentProviderReference: string | null
+  @column.dateTime()
+  declare refundedAt: DateTime | null
+  @column()
+  declare refundedByAdminId: number | null
+  @column()
+  declare status: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class DeliveryRateSchema extends BaseModel {
+  static $columns = ['basePrice', 'createdAt', 'deletedAt', 'fragileSurcharge', 'id', 'identifier', 'isActive', 'largeSurcharge', 'mediumSurcharge', 'pricePerKilometer', 'updatedAt', 'vehicleType'] as const
+  $columns = DeliveryRateSchema.$columns
+  @column()
+  declare basePrice: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column.dateTime()
+  declare deletedAt: DateTime | null
+  @column()
+  declare fragileSurcharge: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare identifier: string | null
+  @column()
+  declare isActive: boolean
+  @column()
+  declare largeSurcharge: number
+  @column()
+  declare mediumSurcharge: number
+  @column()
+  declare pricePerKilometer: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare vehicleType: string
+}
+
 export class DriverApprovalStepSchema extends BaseModel {
   static $columns = ['createdAt', 'deletedAt', 'driverId', 'id', 'identifier', 'performedByAdminId', 'reason', 'status', 'updatedAt'] as const
   $columns = DriverApprovalStepSchema.$columns
@@ -1095,7 +1282,7 @@ export class PromotionSchema extends BaseModel {
 }
 
 export class RideTypeSchema extends BaseModel {
-  static $columns = ['basePrice', 'createdAt', 'deletedAt', 'description', 'id', 'identifier', 'isActive', 'minimumPrice', 'name', 'numberOfSeats', 'pricePerKilometer', 'updatedAt'] as const
+  static $columns = ['basePrice', 'createdAt', 'deletedAt', 'deliveryVehicleType', 'description', 'id', 'identifier', 'isActive', 'isAvailableForRides', 'minimumPrice', 'name', 'numberOfSeats', 'pricePerKilometer', 'updatedAt'] as const
   $columns = RideTypeSchema.$columns
   @column()
   declare basePrice: number | null
@@ -1104,6 +1291,8 @@ export class RideTypeSchema extends BaseModel {
   @column.dateTime()
   declare deletedAt: DateTime | null
   @column()
+  declare deliveryVehicleType: string | null
+  @column()
   declare description: string | null
   @column({ isPrimary: true })
   declare id: number
@@ -1111,6 +1300,8 @@ export class RideTypeSchema extends BaseModel {
   declare identifier: string | null
   @column()
   declare isActive: boolean | null
+  @column()
+  declare isAvailableForRides: boolean
   @column()
   declare minimumPrice: number | null
   @column()

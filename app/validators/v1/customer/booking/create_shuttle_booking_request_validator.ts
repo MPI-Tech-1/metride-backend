@@ -11,7 +11,12 @@ const createShuttleBookingRequestSchema = vine.object({
   destinationLocationType: vine.enum(['home', 'work', 'office', 'mall', 'market', 'others']),
 
   rideTypeIdentifier: vine.string().exists(async (db, value) => {
-    const result = await db.from('ride_types').select('id').where('identifier', value).first()
+    const result = await db
+      .from('ride_types')
+      .select('id')
+      .where('identifier', value)
+      .where('is_available_for_rides', true)
+      .first()
     return !!result
   }),
 

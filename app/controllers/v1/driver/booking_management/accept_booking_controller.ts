@@ -5,6 +5,7 @@ import HttpStatusCodesEnum from '#common/enums/http_status_codes_enum'
 import { ERROR, SOMETHING_WENT_WRONG, SUCCESS } from '#common/messages/system_messages'
 import NotificationDispatchClient from '#infrastructure_providers/internals/notification_dispatch_client'
 import logApplicationError from '#common/helper_functions/log_application_error'
+import { hasActiveDelivery } from '#services/delivery/driver_availability'
 
 export default class AcceptBookingController {
   async handle({ auth, request, response }: HttpContext) {
@@ -39,6 +40,14 @@ export default class AcceptBookingController {
           status_code: HttpStatusCodesEnum.BAD_REQUEST,
           status: ERROR,
           message: 'This booking is not assigned to you.',
+        })
+      }
+
+      if (booking.typeOfBooking === 'instant' && (await hasActiveDelivery(loggedInDriver.id))) {
+        return response.status(HttpStatusCodesEnum.CONFLICT).send({
+          status: ERROR,
+          status_code: HttpStatusCodesEnum.CONFLICT,
+          message: 'Finish your current delivery before accepting a ride.',
         })
       }
 

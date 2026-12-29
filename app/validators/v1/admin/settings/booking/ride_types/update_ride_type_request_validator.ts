@@ -1,4 +1,5 @@
 import vine, { SimpleMessagesProvider } from '@vinejs/vine'
+import { VEHICLE_TYPES } from '#services/delivery/delivery_rules'
 
 const updateRideTypeRequestSchema = vine.object({
   name: vine.string().optional(),
@@ -8,6 +9,8 @@ const updateRideTypeRequestSchema = vine.object({
   basePrice: vine.number().min(0).optional(),
   minimumPrice: vine.number().min(0).optional(),
   isActive: vine.boolean().optional(),
+  deliveryVehicleType: vine.enum(VEHICLE_TYPES).nullable().optional(),
+  isAvailableForRides: vine.boolean().optional(),
 })
 
 const messages = {

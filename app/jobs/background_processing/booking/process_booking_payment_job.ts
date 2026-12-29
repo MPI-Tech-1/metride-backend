@@ -9,6 +9,8 @@ import { Job } from '@adonisjs/queue'
 import type { JobOptions } from '@adonisjs/queue/types'
 import PromotionRedemption from '#models/promotion_redemption'
 import { DateTime } from 'luxon'
+import DeliveryPayment from '#models/delivery_payment'
+import DeliveryService from '#services/delivery/delivery_service'
 
 export interface ProcessBookingPaymentJobPayload {
   paymentProviderReference: string
@@ -29,6 +31,8 @@ export default class ProcessBookingPaymentJob extends Job<ProcessBookingPaymentJ
       identifierType: 'paymentProviderReference',
       identifier: paymentProviderReference,
     })
+
+    if (!bookingPayment && (await this.processDeliveryPayment(paymentProviderReference))) return
 
     if (!bookingPayment) {
       throw new Error(
@@ -157,6 +161,26 @@ export default class ProcessBookingPaymentJob extends Job<ProcessBookingPaymentJ
         useTransaction: false,
       },
     })
+  }
+
+  /** Paystack sends every charge to one webhook. Returns false if this is not a delivery. */
+  private async processDeliveryPayment(paymentProviderReference: string): Promise<boolean> {
+    const deliveryPayment = await DeliveryPayment.findBy({ paymentProviderReference })
+    if (!deliveryPayment) return false
+
+    const { transactionStatus, transactionVerificationInformation } =
+      await configureCardPaymentProvider().verifyTransaction(paymentProviderReference)
+
+    if (transactionStatus === 'success') {
+      await DeliveryService.confirmCardPayment(
+        paymentProviderReference,
+        Number(transactionVerificationInformation?.amount)
+      )
+    }
+    if (transactionStatus === 'failed') {
+      await DeliveryService.failCardPayment(paymentProviderReference)
+    }
+    return true
   }
 
   async failed(error: Error) {

@@ -87,6 +87,19 @@ export type ScannedRoutes = {
     'admin.mvest.update_agreement': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'admin.mvest.fetch_earnings': { paramsTuple?: []; params?: {} }
     'admin.mvest.mark_paid': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.view.deliveries.index': { paramsTuple?: []; params?: {} }
+    'admin.deliveries.view.deliveries.metrics': { paramsTuple?: []; params?: {} }
+    'admin.deliveries.view.deliveries.show': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.available_drivers': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.assign_driver': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.accept_for_driver': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.progress': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.complete': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.fail': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.cancel': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.mark_refunded': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.delivery_rates.delivery_rates.index': { paramsTuple?: []; params?: {} }
+    'admin.delivery_rates.delivery_rates.update': { paramsTuple: [ParamValue]; params: {'vehicleType': ParamValue} }
     'customer.authentication.onboarding': { paramsTuple?: []; params?: {} }
     'customer.authentication.authenticate_customer': { paramsTuple?: []; params?: {} }
     'customer.account-activation.request_account_activation_token': { paramsTuple?: []; params?: {} }
@@ -108,6 +121,12 @@ export type ScannedRoutes = {
     'customer.profile.update_profile': { paramsTuple?: []; params?: {} }
     'customer.notifications.fetch_notifications': { paramsTuple?: []; params?: {} }
     'customer.notifications.mark_notification_as_read': { paramsTuple: [ParamValue]; params: {'notificationIdentifier': ParamValue} }
+    'customer.deliveries.deliveries.quote': { paramsTuple?: []; params?: {} }
+    'customer.deliveries.deliveries.store': { paramsTuple?: []; params?: {} }
+    'customer.deliveries.deliveries.index': { paramsTuple?: []; params?: {} }
+    'customer.deliveries.deliveries.show': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'customer.deliveries.deliveries.checkout': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'customer.deliveries.deliveries.cancel': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'driver.authentication.driver_onboarding': { paramsTuple?: []; params?: {} }
     'driver.authentication.authenticate_driver': { paramsTuple?: []; params?: {} }
     'driver.account-activation.driver_request_account_activation_token': { paramsTuple?: []; params?: {} }
@@ -139,6 +158,13 @@ export type ScannedRoutes = {
     'driver.wallet.initiate_wallet_withdrawal': { paramsTuple?: []; params?: {} }
     'driver.dashboard.fetch_bookings_metrics': { paramsTuple?: []; params?: {} }
     'driver.online_rewards.fetch_online_rewards': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.available': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.index': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.show': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'driver.deliveries.deliveries.accept': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'driver.deliveries.deliveries.decline': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'driver.deliveries.deliveries.progress': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'driver.deliveries.deliveries.complete': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'common.location.fetch_cities': { paramsTuple?: []; params?: {} }
     'common.finance.fetch_banks': { paramsTuple?: []; params?: {} }
     'common.finance.resolve_account': { paramsTuple?: []; params?: {} }
@@ -178,6 +204,11 @@ export type ScannedRoutes = {
     'admin.mvest.create_owner': { paramsTuple?: []; params?: {} }
     'admin.mvest.create_agreement': { paramsTuple?: []; params?: {} }
     'admin.mvest.mark_paid': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.accept_for_driver': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.complete': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.fail': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.cancel': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.mark_refunded': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'customer.authentication.onboarding': { paramsTuple?: []; params?: {} }
     'customer.authentication.authenticate_customer': { paramsTuple?: []; params?: {} }
     'customer.account-activation.request_account_activation_token': { paramsTuple?: []; params?: {} }
@@ -191,6 +222,10 @@ export type ScannedRoutes = {
     'customer.bookings.create_shuttle_booking': { paramsTuple?: []; params?: {} }
     'customer.bookings.create_instant_booking': { paramsTuple?: []; params?: {} }
     'customer.promotions.validate_promotion': { paramsTuple?: []; params?: {} }
+    'customer.deliveries.deliveries.quote': { paramsTuple?: []; params?: {} }
+    'customer.deliveries.deliveries.store': { paramsTuple?: []; params?: {} }
+    'customer.deliveries.deliveries.checkout': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'customer.deliveries.deliveries.cancel': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'driver.authentication.driver_onboarding': { paramsTuple?: []; params?: {} }
     'driver.authentication.authenticate_driver': { paramsTuple?: []; params?: {} }
     'driver.account-activation.driver_request_account_activation_token': { paramsTuple?: []; params?: {} }
@@ -199,6 +234,9 @@ export type ScannedRoutes = {
     'driver.password-management.driver_reset_password': { paramsTuple?: []; params?: {} }
     'driver.bookings.update_driver_location': { paramsTuple?: []; params?: {} }
     'driver.wallet.initiate_wallet_withdrawal': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.accept': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'driver.deliveries.deliveries.decline': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'driver.deliveries.deliveries.complete': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'common.finance.process_approve_paystack_transaction': { paramsTuple?: []; params?: {} }
     'common.finance.process_paystack_webhook': { paramsTuple?: []; params?: {} }
     'common.media.upload_image': { paramsTuple?: []; params?: {} }
@@ -246,11 +284,18 @@ export type ScannedRoutes = {
     'admin.mvest.fetch_owners': { paramsTuple?: []; params?: {} }
     'admin.mvest.fetch_available_vehicles': { paramsTuple?: []; params?: {} }
     'admin.mvest.fetch_earnings': { paramsTuple?: []; params?: {} }
+    'admin.deliveries.view.deliveries.index': { paramsTuple?: []; params?: {} }
+    'admin.deliveries.view.deliveries.metrics': { paramsTuple?: []; params?: {} }
+    'admin.deliveries.view.deliveries.show': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.available_drivers': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.delivery_rates.delivery_rates.index': { paramsTuple?: []; params?: {} }
     'customer.bookings.get_booking': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
     'customer.bookings.fetch_bookings': { paramsTuple?: []; params?: {} }
     'customer.profile.fetch_ride_statistics': { paramsTuple?: []; params?: {} }
     'customer.profile.get_profile': { paramsTuple?: []; params?: {} }
     'customer.notifications.fetch_notifications': { paramsTuple?: []; params?: {} }
+    'customer.deliveries.deliveries.index': { paramsTuple?: []; params?: {} }
+    'customer.deliveries.deliveries.show': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'driver.profile.get_personal_information': { paramsTuple?: []; params?: {} }
     'driver.profile.get_vehicle_information': { paramsTuple?: []; params?: {} }
     'driver.profile.get_bank_account': { paramsTuple?: []; params?: {} }
@@ -264,6 +309,9 @@ export type ScannedRoutes = {
     'driver.wallet.get_wallet_transaction': { paramsTuple: [ParamValue]; params: {'transactionIdentifier': ParamValue} }
     'driver.dashboard.fetch_bookings_metrics': { paramsTuple?: []; params?: {} }
     'driver.online_rewards.fetch_online_rewards': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.available': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.index': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.show': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'common.location.fetch_cities': { paramsTuple?: []; params?: {} }
     'common.finance.fetch_banks': { paramsTuple?: []; params?: {} }
     'common.finance.resolve_account': { paramsTuple?: []; params?: {} }
@@ -318,11 +366,18 @@ export type ScannedRoutes = {
     'admin.mvest.fetch_owners': { paramsTuple?: []; params?: {} }
     'admin.mvest.fetch_available_vehicles': { paramsTuple?: []; params?: {} }
     'admin.mvest.fetch_earnings': { paramsTuple?: []; params?: {} }
+    'admin.deliveries.view.deliveries.index': { paramsTuple?: []; params?: {} }
+    'admin.deliveries.view.deliveries.metrics': { paramsTuple?: []; params?: {} }
+    'admin.deliveries.view.deliveries.show': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.available_drivers': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.delivery_rates.delivery_rates.index': { paramsTuple?: []; params?: {} }
     'customer.bookings.get_booking': { paramsTuple: [ParamValue]; params: {'bookingIdentifier': ParamValue} }
     'customer.bookings.fetch_bookings': { paramsTuple?: []; params?: {} }
     'customer.profile.fetch_ride_statistics': { paramsTuple?: []; params?: {} }
     'customer.profile.get_profile': { paramsTuple?: []; params?: {} }
     'customer.notifications.fetch_notifications': { paramsTuple?: []; params?: {} }
+    'customer.deliveries.deliveries.index': { paramsTuple?: []; params?: {} }
+    'customer.deliveries.deliveries.show': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'driver.profile.get_personal_information': { paramsTuple?: []; params?: {} }
     'driver.profile.get_vehicle_information': { paramsTuple?: []; params?: {} }
     'driver.profile.get_bank_account': { paramsTuple?: []; params?: {} }
@@ -336,6 +391,9 @@ export type ScannedRoutes = {
     'driver.wallet.get_wallet_transaction': { paramsTuple: [ParamValue]; params: {'transactionIdentifier': ParamValue} }
     'driver.dashboard.fetch_bookings_metrics': { paramsTuple?: []; params?: {} }
     'driver.online_rewards.fetch_online_rewards': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.available': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.index': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.show': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'common.location.fetch_cities': { paramsTuple?: []; params?: {} }
     'common.finance.fetch_banks': { paramsTuple?: []; params?: {} }
     'common.finance.resolve_account': { paramsTuple?: []; params?: {} }
@@ -372,6 +430,8 @@ export type ScannedRoutes = {
     'admin.promotions.update_promotion': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'admin.mvest.update_owner': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'admin.mvest.update_agreement': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.assign_driver': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
+    'admin.deliveries.manage.deliveries.progress': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'customer.profile.update_profile': { paramsTuple?: []; params?: {} }
     'customer.notifications.mark_notification_as_read': { paramsTuple: [ParamValue]; params: {'notificationIdentifier': ParamValue} }
     'driver.profile.update_personal_information': { paramsTuple?: []; params?: {} }
@@ -384,10 +444,12 @@ export type ScannedRoutes = {
     'driver.bookings.update_booking_trip_progress': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'driver.bookings.enable_ride_acceptance_status': { paramsTuple?: []; params?: {} }
     'driver.bookings.disable_ride_acceptance_status': { paramsTuple?: []; params?: {} }
+    'driver.deliveries.deliveries.progress': { paramsTuple: [ParamValue]; params: {'identifier': ParamValue} }
     'mvest.update_profile': { paramsTuple?: []; params?: {} }
   }
   PUT: {
     'admin.settings.update_driver_online_reward_setting': { paramsTuple?: []; params?: {} }
+    'admin.delivery_rates.delivery_rates.update': { paramsTuple: [ParamValue]; params: {'vehicleType': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

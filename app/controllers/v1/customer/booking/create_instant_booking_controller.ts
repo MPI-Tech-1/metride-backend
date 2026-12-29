@@ -13,6 +13,7 @@ import logBookingUpdatePayload from '#common/helper_functions/log_booking_update
 import createBookingSlackEventPayload from '#common/helper_functions/create_booking_slack_event_payload'
 import DriverVehicleActions from '#model_management/actions/driver_vehicle_actions'
 import NotificationDispatchClient from '#infrastructure_providers/internals/notification_dispatch_client'
+import { hasActiveDelivery } from '#services/delivery/driver_availability'
 
 export default class CreateInstantBookingController {
   async handle({ request, auth, response }: HttpContext) {
@@ -66,6 +67,14 @@ export default class CreateInstantBookingController {
         status: ERROR,
         status_code: HttpStatusCodesEnum.BAD_REQUEST,
         message: 'The selected driver has no registered vehicle.',
+      })
+    }
+
+    if (!driverVehicle.rideType.isAvailableForRides || (await hasActiveDelivery(driver.id))) {
+      return response.status(HttpStatusCodesEnum.CONFLICT).send({
+        status: ERROR,
+        status_code: HttpStatusCodesEnum.CONFLICT,
+        message: 'This driver is not available. Please choose another driver.',
       })
     }
 

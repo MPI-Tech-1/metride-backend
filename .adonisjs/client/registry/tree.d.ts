@@ -112,6 +112,33 @@ export interface ApiDefinition {
       fetchEarnings: typeof routes['admin.mvest.fetch_earnings']
       markPaid: typeof routes['admin.mvest.mark_paid']
     }
+    deliveries: {
+      view: {
+        deliveries: {
+          index: typeof routes['admin.deliveries.view.deliveries.index']
+          metrics: typeof routes['admin.deliveries.view.deliveries.metrics']
+          show: typeof routes['admin.deliveries.view.deliveries.show']
+        }
+      }
+      manage: {
+        deliveries: {
+          availableDrivers: typeof routes['admin.deliveries.manage.deliveries.available_drivers']
+          assignDriver: typeof routes['admin.deliveries.manage.deliveries.assign_driver']
+          acceptForDriver: typeof routes['admin.deliveries.manage.deliveries.accept_for_driver']
+          progress: typeof routes['admin.deliveries.manage.deliveries.progress']
+          complete: typeof routes['admin.deliveries.manage.deliveries.complete']
+          fail: typeof routes['admin.deliveries.manage.deliveries.fail']
+          cancel: typeof routes['admin.deliveries.manage.deliveries.cancel']
+        }
+      }
+      markRefunded: typeof routes['admin.deliveries.mark_refunded']
+    }
+    deliveryRates: {
+      deliveryRates: {
+        index: typeof routes['admin.delivery_rates.delivery_rates.index']
+        update: typeof routes['admin.delivery_rates.delivery_rates.update']
+      }
+    }
   }
   customer: {
     authentication: {
@@ -148,6 +175,16 @@ export interface ApiDefinition {
     notifications: {
       fetchNotifications: typeof routes['customer.notifications.fetch_notifications']
       markNotificationAsRead: typeof routes['customer.notifications.mark_notification_as_read']
+    }
+    deliveries: {
+      deliveries: {
+        quote: typeof routes['customer.deliveries.deliveries.quote']
+        store: typeof routes['customer.deliveries.deliveries.store']
+        index: typeof routes['customer.deliveries.deliveries.index']
+        show: typeof routes['customer.deliveries.deliveries.show']
+        checkout: typeof routes['customer.deliveries.deliveries.checkout']
+        cancel: typeof routes['customer.deliveries.deliveries.cancel']
+      }
     }
   }
   driver: {
@@ -199,6 +236,17 @@ export interface ApiDefinition {
     }
     onlineRewards: {
       fetchOnlineRewards: typeof routes['driver.online_rewards.fetch_online_rewards']
+    }
+    deliveries: {
+      deliveries: {
+        available: typeof routes['driver.deliveries.deliveries.available']
+        index: typeof routes['driver.deliveries.deliveries.index']
+        show: typeof routes['driver.deliveries.deliveries.show']
+        accept: typeof routes['driver.deliveries.deliveries.accept']
+        decline: typeof routes['driver.deliveries.deliveries.decline']
+        progress: typeof routes['driver.deliveries.deliveries.progress']
+        complete: typeof routes['driver.deliveries.deliveries.complete']
+      }
     }
   }
   common: {

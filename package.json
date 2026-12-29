@@ -21,6 +21,7 @@
     "typecheck": "tsc --noEmit",
     "db:local:migrate": "node ace migration:run --force",
     "db:local:banks": "node ace db:seed --files=database/seeders/bank_seeder.ts",
+    "db:local:accounts": "node ace db:seed --files=database/seeders/local_account_seeder.ts",
     "db:local:setup": "npm run db:local:migrate && npm run db:local:banks"
   },
   "imports": {
